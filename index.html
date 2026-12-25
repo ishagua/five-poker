@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0e10;color:#f6f1e8;font:15px/1.6 system-ui,sans-serif;min-height:100svh;background-image:radial-gradient(ellipse at 45% 45%,#30291f66,transparent 70%)}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{max-width:1260px;margin:auto;padding:24px 5%}header{border-bottom:1px solid #ffffff12}footer,small,.muted{color:#aaa59d;font-size:13px}strong{font-size:20px;letter-spacing:3px}b,em,.gold{color:#ecc782}em{font:italic 16px Georgia}button,input{font:inherit;border-radius:11px;padding:12px 18px;background:#ffffff06;color:inherit;border:1px solid #ffffff22;min-width:0}button{cursor:pointer;transition:.18s}button:hover,.chosen{background:#d8ab5520;border-color:#e4bd73;color:#f1cf93}button:disabled{opacity:.45;cursor:default}.primary{background:linear-gradient(115deg,#ffe5ac,#d6a453);color:#251a09;border:0;font-weight:700;box-shadow:0 5px 24px #cf96351c}.primary:hover{color:#15120e;background:#ffe1a0}nav button,.link{background:none;border:none;padding:7px;color:#ccc7be}main{width:min(1080px,91%);margin:auto;text-align:center;min-height:76svh;display:grid;align-content:center;padding:35px 0}.lobby{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%}.box,dialog{background:linear-gradient(140deg,#232323,#161719);border:1px solid #ffffff1c;box-shadow:0 20px 70px #0004;border-radius:24px;padding:32px;text-align:left}.box{max-width:450px;width:100%;margin:auto}.row>*{flex:1}input{display:block;width:100%;background:#101113;outline-color:#dcb369}label{display:block;color:#bdb6ac;margin:21px 0 8px;font-size:13px}.wide{width:100%;margin-top:25px}.tabs{border-bottom:1px solid #ffffff19;gap:0}.tabs button{background:none;border:none;border-radius:0;color:#999;padding:9px}.tabs .chosen{border-bottom:2px solid;color:#f0cd8a}.art{width:100%;max-width:540px;display:block;margin:auto;filter:drop-shadow(0 18px 16px #0007)}h1{font:700 clamp(46px,6vw,78px) serif;letter-spacing:.17em;margin:0 0 10px;padding-left:.17em;color:#f6dba4}.kicker{font:12px Georgia;letter-spacing:5px;color:#cfa565}h2{margin:8px 0 18px}dialog{color:inherit;width:min(500px,93%);max-height:85svh;overflow:auto}dialog::backdrop{background:#000b}summary{cursor:pointer}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:10%;background:#ffe6b9;color:#302615;padding:12px 20px;border-radius:12px;z-index:8;width:max-content;max-width:92%}#toast:empty{display:none}.seat{background:#191a1c;border:1px solid #ffffff18;border-radius:16px;padding:14px;overflow-wrap:anywhere}.lit{border-color:#dcb572;box-shadow:0 0 22px #ffca6317}.table{background:radial-gradient(ellipse,#233632,#14211f);border:5px double #846e4a;border-radius:130px;padding:23px 10px;margin:18px 0;min-height:214px;box-shadow:inset 0 0 50px #0008}.card{background:linear-gradient(135deg,#fff,#eee6d6);color:#191922;display:inline-grid;vertical-align:middle;align-content:space-between;text-align:left;font:bold 24px Georgia;width:clamp(53px,12vw,90px);aspect-ratio: .7;padding:7px;border-radius:9px;margin:3px;box-shadow:0 5px 10px #0005}.card i{font:normal 1.65em Georgia;text-align:center}.card:hover,.card.sel{background:#fff4d7;color:#151515}.card.sel{transform:translateY(-15px);outline:3px solid #edbd68}.red,.red:hover,.red.sel{color:#b43137}.mini{font-size:16px;width:49px}.hand{margin:24px 0 12px}.actions{display:flex;justify-content:center;gap:10px}.actions button{min-width:90px}.status{margin:12px 0}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}.big{font:42px Georgia;letter-spacing:6px;color:#f4cf89}.seat span{display:block}.pill{border-radius:40px;padding:5px 12px;border:1px solid #ffffff20;font-size:13px}.offline{color:#f89}.back{color:#d9b36f;letter-spacing:2px}.deal{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(-14px)}}
 @media(max-width:750px){.lobby{grid-template-columns:1fr;gap:20px}.art{max-width:250px}.box{padding:20px}header,footer{padding:13px 4%}main{padding:16px 0}.seat{padding:8px 2px;font-size:13px}.table{border-radius:48px;padding:16px 4px;min-height:180px}.row{gap:5px}.kicker{font-size:10px}.card{font-size:19px;padding:4px}.mini{width:40px;font-size:15px}button{padding:11px 9px}label{margin-top:13px}h1{font-size:38px}.wide{margin-top:17px}.hero p{display:none}nav{gap:2px}strong{font-size:16px}.actions button{min-width:75px}}
-header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} </style>
-<header><strong><b>♠</b> 五张牌</strong><nav><button onclick="audioMenu()">♫ 声音</button><button id=account onclick="accountPage()">登录</button><button onclick="rules()">玩法</button><button onclick="historyView()">战绩</button><button id=home hidden onclick="location.href=location.pathname">大厅</button></nav></header>
+header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} .tools{display:flex;justify-content:center;gap:10px;margin:12px auto 0}.tools button,.item button,.icons button{padding:6px 13px;font-size:14px}.item,.icons,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff16}.stats{margin:16px 0;justify-content:space-between}.stats b{font-size:13px}.avatar,.seat .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#443620;color:#ffda88}#preview .avatar{width:80px;height:80px;font-size:38px}dialog{padding:22px}dialog h2{overflow-wrap:anywhere}.seat{word-break:break-word}#problem{margin-bottom:0}</style>
+<header><strong><b>♠</b> 五张牌</strong><nav><button onclick="audioMenu()">♫ 声音</button><button id=account onclick="accountPage()">登录</button><button onclick="rules()">玩法</button><button onclick="historyView()">战绩</button><button id=home hidden onclick="location.href=location.pathname">大厅</button></nav></header><div class=tools><button id=friends onclick="friends()">好友</button><button onclick="ranking()">积分榜</button><button id=quick hidden onclick="quick()">快捷聊天</button></div>
 <main id=app></main><footer><span id=net>好友牌室 · 3–4 人</span><span>仅供娱乐 · 积分无现金价值</span></footer>
 <div id=toast></div><dialog id=dlg><button style="float:right" class=link onclick="dlg.close()">关闭 ×</button><div id=body></div></dialog>
 <script>
@@ -26,7 +26,7 @@ ${[-32,-16,16,32,0].sort((a,b)=>Math.abs(b)-Math.abs(a)).map((a,i)=>`<g transfor
 function lobby(){
  const name=$('nick')?.value??L.nick??'',code=$('code')?.value??id??''
  const opts=(values,current,field)=>values.map(([v,s])=>`<button class="${current===v?'chosen':''}" onclick="${field}=${v};lobby()">${s}</button>`).join('')
- app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>五张牌</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(user||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">单挑 ±${(n-1)*(mode===2?10:5)} 分　·　反挑每人 ${(n-1)*10} 分</div>`}<button class="primary wide" onclick="enter()">${join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
+ app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>五张牌</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(profileNick||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">单挑 ±${(n-1)*(mode===2?10:5)} 分　·　反挑每人 ${(n-1)*10} 分</div>`}<button class="primary wide" onclick="enter()">${join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
 }
 function enter(){
  if(!user)L.nick=$('nick').value.trim()
@@ -43,6 +43,7 @@ async function send(action){
  if(data.error){msg(data.error);return}
  if(data.id&&(!g||data.rev>g.rev)){
  if(g&&((data.turn===data.i&&g.turn!==data.i)||(data.stage==='result'&&g.stage==='play')||(data.turn!=null&&data.duel.length>g.duel.length)))ping()
+ if(g)for(const line of data.calls||[])if(line.rev>g.rev)speak(line.k)
  g=data;id=g.id;if(!user){L['key'+id]=token;L.room=id;}history.replaceState(null,'','?room='+id)
  if(!user)L.last=JSON.stringify({id,players:g.players.map(({name})=>({name})),history:g.history})
  sel=[];render()
@@ -58,8 +59,8 @@ function endRoom(){if(confirm('结束房间？未完成的小局不计分。'))s
 function invite(){navigator.clipboard?.writeText(location.href).then(()=>msg('邀请链接已复制')).catch(()=>prompt('复制邀请链接',location.href))||prompt('复制邀请链接',location.href)}
 function btn(a,s,style=''){return `<button class="${style}" onclick="send('${a}')">${s}</button>`}
 function render(){
- $('home').hidden=false
- const {players:p,i,n,stage:s,duel:d,turn:t,table,order}=g,me=p[i],mine=i===t,who=j=>esc(p[j].name),result=g.history[0]
+ $('home').hidden=false;$('quick').hidden=g.stage==='end'
+ const {players:p,i,n,stage:s,duel:d,turn:t,table,order}=g,me=p[i],mine=i===t,who=j=>pic(g.icons?.[j])+esc(p[j].name),result=g.history[0]
  let out=`<div class=row><span>房间 <b>${id}</b></span><span class=pill>${n}人 · ${modes[g.mode]}</span>${s==='wait'?'<button onclick="invite()">复制邀请</button>':s!=='end'&&!i?'<button class=link onclick="endRoom()">结束房间</button>':'<span></span>'}</div>`
  if(s==='wait'){
  out+=`<div class=box style="margin:38px auto;text-align:center"><small>邀请好友输入房间号</small><div class=big>${id}</div><p>已入座 ${p.length} / ${n}</p><div class=scores>${Array.from({length:n},(_,j)=>'<div class=seat>'+(p[j]?who(j)+(j===0?' ♛':''):'等待加入')+'</div>').join('')}</div>${!i&&p.length===n?btn('deal','掷骰开局','wide primary'):'<small>等待'+(p.length<n?'好友加入':'房主开局')+'</small>'}</div>`
@@ -97,6 +98,7 @@ document.addEventListener('click',bg)
 document.addEventListener('visibilitychange',bg)
 function audioMenu(){
  modal(`<h2>声音设置</h2>
+ <label class=row>普通话报牌<input style="flex:none;width:22px;height:22px" type=checkbox ${L.voice==='off'?'':'checked'} onchange="L.voice=this.checked?'on':'off';speak(23)"></label><button onclick="speak(23)">试听 · 一对 K</button>
  <label class=row>回合、挑战与结算提示<input style="flex:none;width:22px;height:22px" type=checkbox ${L.fx==='off'?'':'checked'} onchange="L.fx=this.checked?'on':'off';ping()"></label>
  <label class=row>背景音乐 · 夜场爵士<input style="flex:none;width:22px;height:22px" type=checkbox ${L.bgm==='on'?'checked':''} onchange="L.bgm=this.checked?'on':'off';bg()"></label>
  <label>音乐音量<input type=range min=0 max=100 value="${Number(L.vol||25)}" oninput="L.vol=this.value;bg()"></label>
@@ -109,7 +111,7 @@ async function auth(action,values={}){
 }
 async function authenticate(a){
  try{
- await auth(a,a==='logout'?{}:{username:$('uname').value,password:$('pass').value})
+ await auth(a,a==='logout'?{}:{username:$('uname').value,password:$('pass').value,nick:$('alias')?.value.trim(),code:$('verify')?.value.trim()})
  location.href=g?location.pathname:location.href
  }catch(e){$('err').textContent=e.message}
 }
@@ -117,7 +119,8 @@ async function accountPage(reg=false){
  if(!user){
  modal(`<h2>${reg?'创建账号':'登录五张牌'}</h2><small>游客牌局保留在原设备。登录后新开的牌局可跨设备返回。</small>
  <form onsubmit="event.preventDefault();authenticate('${reg?'register':'login'}')">
- <label>账号 · 作为牌桌昵称</label><input required id=uname autocomplete=username maxlength=10 placeholder="2–10 位汉字、字母、数字或下划线">
+ <label>${reg?'邮箱':'邮箱或旧账号'}</label><input required id=uname autocomplete=username maxlength=128 placeholder="请输入登录账号">
+ ${reg?`<label>昵称</label><input required id=alias maxlength=10><label>邮箱验证码</label><div class=row><input required id=verify inputmode=numeric maxlength=6><button type=button id=mailbtn onclick="requestCode()">发验证码</button></div>`:''}
  <label>密码</label><input required minlength=8 maxlength=128 id=pass type=password autocomplete="${reg?'new':'current'}-password" placeholder="至少 8 位，请妥善保存">
  <div class=offline id=err></div><button class="primary wide">${reg?'注册并登录':'登录'}</button></form>
  <button class="link wide" onclick="accountPage(${!reg})">${reg?'已有账号，去登录':'新玩家？注册账号'}</button>`)
@@ -128,14 +131,148 @@ async function accountPage(reg=false){
  if(profile.username!==user)return location.reload()
  rooms=profile.rooms
  const total=k=>rooms.reduce((v,r)=>v+r[k],0)
- modal(`<h2>♠ ${esc(user)}</h2><div class=row><b>${total('rounds')} 局</b><b>${total('wins')} 局得分</b><b>累计 ${sign(total('score'))}</b></div><h3>我的房间</h3>
+ modal(`${summary(await auth('details'))}<h3>我的房间</h3>
  ${rooms.map(r=>`<p class=row><span>${r.room}</span><small>${r.rounds} 局 · ${sign(r.score)} 分</small><button onclick="location.search='?room=${r.room}'">${r.ended?'战绩':'回房'}</button></p>`).join('')||'<small>加入房间后，战绩将保存在这里。</small>'}
  <div id=err></div><button class="wide" onclick="authenticate('logout')">退出登录</button>`)
  }catch(e){msg(e.message)}
 }
+let ctx,buffer,nextSound=0
+const offsets=[[0.0, 0.37], [0.5367, 0.33], [1.0333, 0.29], [1.49, 0.31], [1.9667, 0.38], [2.5133, 0.28], [2.96, 0.33], [3.4566, 0.42], [4.0433, 0.33], [4.54, 0.32], [5.0267, 0.3], [5.4933, 0.33], [5.99, 0.27], [6.4266, 0.98], [7.5733, 0.99], [8.73, 0.88], [9.7766, 0.89], [10.8333, 0.93], [11.93, 0.92], [13.0167, 0.89], [14.0733, 1.05], [15.29, 0.94], [16.3967, 0.94], [17.5033, 0.89], [18.56, 0.9], [19.6267, 0.82], [20.6133, 1.19], [21.97, 1.12], [23.2567, 1.04], [24.4633, 1.05], [25.68, 1.18], [27.0267, 1.09], [28.2833, 1.1101], [29.5601, 1.18], [30.9068, 1.12], [32.1935, 1.1601], [33.5202, 1.1201], [34.8069, 1.1101], [36.0836, 1.0701], [37.3204, 1.18], [38.6671, 1.0401], [39.8738, 0.99], [41.0305, 1.0501], [42.2473, 1.09], [43.504, 1.01], [44.6806, 1.04], [45.8873, 1.13], [47.184, 1.05], [48.4007, 1.04], [49.6074, 1.04], [50.814, 1.0], [51.9807, 0.98], [53.1274, 1.32], [54.6141, 1.22], [56.0007, 1.24], [57.4074, 1.25], [58.8241, 1.28], [60.2707, 1.29]]
+async function prepareVoice(){
+ if(L.voice==='off')return
+ try{
+ if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)()
+ if(ctx.state!=='running')await ctx.resume()
+ if(!buffer)buffer=fetch('/api?voice').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b))
+ await buffer
+ }catch{buffer=null}
+}
+document.addEventListener('click',prepareVoice)
+async function speak(k){
+ if(L.voice==='off'||document.hidden)return
+ await prepareVoice()
+ if(!buffer||ctx.state!=='running')return
+ const node=ctx.createBufferSource()
+ node.buffer=await buffer;node.connect(ctx.destination)
+ const [offset,length]=offsets[k]
+ nextSound=Math.max(ctx.currentTime,nextSound)
+ node.start(nextSound,offset,length)
+ nextSound+=length+.04
+}
+
+let profileNick='',myId=0,icon='♠',lastLine=Date.now(),lastNotice=''
+const pic=s=>s?.startsWith('data:image/jpeg;base64,')?'<img class=avatar src="'+esc(s)+'">':'<span class=avatar>'+esc(s||'♠')+'</span>'
+const buttons=(a,b)=>'<button onclick="'+a+'">'+b+'</button>'
+function popup(content){modal(content+'<p id=problem class=offline></p>')}
+function warn(e){if($('problem'))$('problem').textContent=e.message;else msg(e.message)}
+async function requestCode(){
+ const el=$('mailbtn');el.disabled=true
+ try{await auth('code',{username:$('uname').value});$('err').textContent='已发送，10 分钟内有效';setTimeout(()=>el.disabled=false,60000)}
+ catch(e){$('err').textContent=e.message;el.disabled=false}
+}
+function setIcon(v){icon=v;$('preview').innerHTML=pic(v)}
+async function upload(file){
+ if(!file)return
+ try{
+ if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>5e6)throw Error('请选择 5MB 以内的 PNG、JPEG 或 WebP 图片')
+ const image=await createImageBitmap(file),c=document.createElement('canvas'),side=Math.min(image.width,image.height)
+ c.width=c.height=80;c.getContext('2d').drawImage(image,(image.width-side)/2,(image.height-side)/2,side,side,0,0,80,80)
+ image.close()
+ for(let quality of [.84,.65,.45,.25]){
+ let v=c.toDataURL('image/jpeg',quality)
+ if(v.length<5990)return setIcon(v)
+ }
+ throw Error('图片过大')
+ }catch(e){warn(e)}
+}
+async function editProfile(){
+ try{
+ const info=await auth('details');icon=info.icon
+ popup(`<h2>编辑资料</h2><div id=preview>${pic(icon)}</div><p class=icons>${['♠','♥','♦','♣','🐼','🐱','🐯','🦊'].map(x=>buttons("setIcon('"+x+"')",x)).join('')}</p><input type=file accept="image/png,image/jpeg,image/webp" onchange="upload(this.files[0])"><label>昵称 · 新入座时生效</label><input id=newnick maxlength=10 value="${esc(info.nick)}"><button class="primary wide" onclick="saveInfo()">保存资料</button>`)
+ }catch(e){warn(e)}
+}
+async function saveInfo(){
+ try{profileNick=$('newnick').value.trim();await auth('edit',{nick:profileNick,icon});if(!g)lobby();accountPage()}catch(e){warn(e)}
+}
+function rate(x,y){return y?Math.round(x/y*100)+'% · '+x+'/'+y:'暂无对局'}
+function summary(info){
+ const s=info.stats
+ return `<h2>${pic(info.icon)} ${esc(info.nick)}</h2><small>玩家 ID　${info.id}　·　累计积分 ${sign(s.score)}</small>
+ <div class=stats>${[['胜率',s.wins,s.total],['单挑成功率',s.soloWin,s.solo],['反挑成功率',s.counterWin,s.counter]].map(([title,x,y])=>'<div><small>'+title+'</small><br><b>'+rate(x,y)+'</b></div>').join('')}</div>
+ <small>正分计胜，观战不计。挑战统计从本版开始。</small><div class="row status">${buttons('editProfile()','编辑资料')}${buttons('friends()','我的好友')}${info.admin?buttons('adminPage()','管理后台'):''}</div>`
+}
+async function friends(){
+ if(!user)return accountPage()
+ try{
+ const {list,invites}=await auth('social')
+ const op=(a,t,label)=>buttons("friendAction('"+a+"',"+t+")",label)
+ popup(`<h2>好友　<small>我的 ID ${myId}</small></h2><div class=row><input id=query placeholder="玩家 ID 或完整昵称"><button style="flex:none" onclick="friendAction('add')">申请添加</button></div>
+ ${invites.map(x=>'<div class=item>'+esc(x.nick)+' 邀你入座 '+x.room+buttons('joinInvite('+x.room+')','入座')+op('dismiss',x.src,'忽略')+'</div>').join('')}
+ ${list.map(x=>'<div class=item>'+pic(x.icon)+'<div style="flex:1">'+esc(x.nick)+'<br><small>'+(!x.ok?(x.src===myId?'等待同意':'好友申请'):x.online?'● 在线':'离线')+'</small></div>'+(x.ok?(g?.stage==='wait'?op('invite',x.id,'邀请'):'')+op('remove',x.id,'移除'):(x.src!==myId?op('accept',x.id,'同意'):'')+op('remove',x.id,x.src===myId?'撤回':'拒绝'))+'</div>').join('')||'<p class=muted>输入好友的玩家 ID，邀请对方成为好友。</p>'}
+ <small>点击好友按钮可刷新。房间邀请 5 分钟内有效。</small>`)
+ }catch(e){warn(e)}
+}
+async function friendAction(a,target){
+ if(a==='remove'&&!confirm('确认移除这条好友关系或申请？'))return
+ try{await auth(a,{target,query:$('query')?.value.trim(),room:id});await friends();if(a==='invite')$('problem').textContent='邀请已发送'}catch(e){warn(e)}
+}
+async function joinInvite(room){
+ try{
+ const r=await auth('join',{id:String(room),key:token,user})
+ location.search='?room='+r.id
+ }catch(e){warn(e)}
+}
+async function ranking(period='all'){
+ try{
+ const {rows}=await auth('rank',{period})
+ popup(`<h2>积分榜</h2><div class=row>${['day','week','all'].map((v,i)=>'<button class="'+(period===v?'chosen':'')+'" onclick="ranking(\''+v+'\')">'+['今日','本周','总榜'][i]+'</button>').join('')}</div>
+ <p class=muted>北京时间 · 周一开榜 · 前 50 名</p>${rows.map((x,i)=>'<div class=item><b>'+(i+1)+'</b>'+pic(x.icon)+'<span style="flex:1">'+esc(x.nick)+'</span><small>'+x.rounds+' 局</small><b>'+sign(x.score)+'</b></div>').join('')||'暂无积分记录'}`)
+ }catch(e){warn(e)}
+}
+async function adminPage(query=''){
+ try{
+ const {users,count,online,rooms,log}=await auth('admin',{query})
+ popup(`<h2>管理后台</h2><p>注册 ${count} 人　·　在线 ${online} 人</p>
+ <div class=row><input placeholder="昵称、ID 或房间号" id=searchTerm value="${esc(query)}"><button style="flex:none" onclick="adminPage($('searchTerm').value)">搜索</button></div>
+ <h3>玩家</h3>${users.map(x=>'<div class=item>#'+x.id+' '+esc(x.nick)+(x.id===myId?' · 管理员':buttons('moderate('+x.id+','+!x.blocked+')',x.blocked?'恢复':'停用'))+'</div>').join('')}
+ <h3>开放房间</h3>${rooms.map(r=>'<div class=item>'+esc(r.id)+' · '+r.seats+' 人 · '+({play:'对局',wait:'等待',result:'结算'})[r.stage]+buttons('moderate('+r.id+')','解散')+'</div>').join('')}
+ <h3>最近操作</h3>${log.map(x=>'<p>'+new Date(x.ts).toLocaleString()+' · #'+x.admin+' '+esc(x.op)+' '+esc(x.target)+'</p>').join('')}`)
+ }catch(e){warn(e)}
+}
+async function moderate(target,block){
+ const close=block===undefined
+ if(!confirm((close?'解散房间，未结算的本局作废':block?'停用账号并退出所有设备':'恢复账号')+' #'+target+'？'))return
+ try{await auth(close?'closeRoom':'block',close?{room:String(target)}:{target,block});adminPage()}catch(e){warn(e)}
+}
+function quick(){
+ popup('<h2>牌桌互动</h2><div class=icons>'+['大家好！','好牌！','稍等一下','轮到你啦','再来一局','👍','😂','👏','😎','🤝'].map((x,i)=>buttons('chat('+i+')',x)).join('')+'</div>')
+}
+async function chat(index){
+ if(!g||g.stage==='end')return
+ try{
+ const {line}=await auth(index==null?'messages':'chat',{index,user,key:token,id})
+ if(index!=null)$('dlg').close()
+ if(line&&line.ts>lastLine){lastLine=line.ts;msg(g.players[line.who]?.name+'　'+line.text)}
+ }catch(e){if(index!=null)warn(e)}
+}
+async function notices(){
+ if(!user)return
+ try{
+ const {list,invites}=await auth('social'),requests=list.filter(x=>!x.ok&&x.src!==myId)
+ const num=requests.length+invites.length
+ $('friends').textContent='好友'+(num?' · '+num:'')
+ const notice=invites.map(x=>x.room).join()+requests.map(x=>x.id).join()
+ if(num&&notice!==lastNotice)msg(invites.length?'收到房间邀请，点击好友查看':'收到好友申请')
+ lastNotice=notice
+ }catch{}
+}
+setInterval(notices,12000)
+setInterval(()=>chat(),1500)
+
 async function start(){
  const profile=await auth('profile')
  user=profile.username||'';rooms=profile.rooms||[]
+ profileNick=profile.nick||'';myId=profile.uid;notices()
  $('account').textContent=user?'我的':'登录'
  lobby()
  if(id&&(user?rooms.some(r=>r.room===id):L['key'+id]))send('sync')
