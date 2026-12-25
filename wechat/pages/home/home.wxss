@@ -1,0 +1,15 @@
+page{background:#103d34;color:#fff6e4;text-align:center}
+.page{padding:10vh 60rpx 70rpx;background:radial-gradient(ellipse at top,#216855,transparent 70%)}
+.fan{display:flex;justify-content:center}
+.fan text{background:#fff6e4;color:#133d33;font:bold 40rpx/120rpx serif;width:90rpx;border-radius:10rpx;transform:rotate(-17deg);box-shadow:0 6rpx 20rpx #092a25}
+.fan text+text{color:#a33930;transform:translateY(-20rpx)}
+.fan text:last-child{color:#133d33;transform:rotate(17deg)}
+.title{font-size:76rpx;letter-spacing:12rpx;font-weight:bold;margin-top:32rpx}
+.tag{letter-spacing:6rpx;color:#efcf97;margin:14rpx 0 64rpx}
+.page button{width:100%;background:#d6eae1;color:#103d34;font-size:32rpx;border-radius:18rpx}
+.page .gold{background:#efcb8c}
+.panel{background:#092e27;padding:36rpx;margin:30rpx 0;border-radius:28rpx}
+input{height:110rpx;letter-spacing:10rpx;font-size:36rpx}
+button[disabled]{opacity:.45}
+.page .invite{background:transparent;color:#efcb8c;font-size:28rpx;margin-top:16rpx}
+.hint{font-size:25rpx;line-height:1.8;color:#bdd6ca}

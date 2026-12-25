@@ -1,0 +1,5 @@
+<view wx:if="{{failed}}" style="padding:80rpx;text-align:center">
+ <view>牌桌加载失败，请检查网络或联系房主确认业务域名配置。</view>
+ <button bindtap="retry">重新加载</button><button bindtap="home">回到首页</button>
+</view>
+<web-view wx:elif="{{src}}" src="{{src}}" binderror="fail"></web-view>
