@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0e10;color:#f6f1e8;font:15px/1.6 system-ui,sans-serif;min-height:100svh;background-image:radial-gradient(ellipse at 45% 45%,#30291f66,transparent 70%)}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{max-width:1260px;margin:auto;padding:24px 5%}header{border-bottom:1px solid #ffffff12}footer,small,.muted{color:#aaa59d;font-size:13px}strong{font-size:20px;letter-spacing:3px}b,em,.gold{color:#ecc782}em{font:italic 16px Georgia}button,input{font:inherit;border-radius:11px;padding:12px 18px;background:#ffffff06;color:inherit;border:1px solid #ffffff22;min-width:0}button{cursor:pointer;transition:.18s}button:hover,.chosen{background:#d8ab5520;border-color:#e4bd73;color:#f1cf93}button:disabled{opacity:.45;cursor:default}.primary{background:linear-gradient(115deg,#ffe5ac,#d6a453);color:#251a09;border:0;font-weight:700;box-shadow:0 5px 24px #cf96351c}.primary:hover{color:#15120e;background:#ffe1a0}nav button,.link{background:none;border:none;padding:7px;color:#ccc7be}main{width:min(1080px,91%);margin:auto;text-align:center;min-height:76svh;display:grid;align-content:center;padding:35px 0}.lobby{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%}.box,dialog{background:linear-gradient(140deg,#232323,#161719);border:1px solid #ffffff1c;box-shadow:0 20px 70px #0004;border-radius:24px;padding:32px;text-align:left}.box{max-width:450px;width:100%;margin:auto}.row>*{flex:1}input{display:block;width:100%;background:#101113;outline-color:#dcb369}label{display:block;color:#bdb6ac;margin:21px 0 8px;font-size:13px}.wide{width:100%;margin-top:25px}.tabs{border-bottom:1px solid #ffffff19;gap:0}.tabs button{background:none;border:none;border-radius:0;color:#999;padding:9px}.tabs .chosen{border-bottom:2px solid;color:#f0cd8a}.art{width:100%;max-width:540px;display:block;margin:auto;filter:drop-shadow(0 18px 16px #0007)}h1{font:700 clamp(46px,6vw,78px) serif;letter-spacing:.17em;margin:0 0 10px;padding-left:.17em;color:#f6dba4}.kicker{font:12px Georgia;letter-spacing:5px;color:#cfa565}h2{margin:8px 0 18px}dialog{color:inherit;width:min(500px,93%);max-height:85svh;overflow:auto}dialog::backdrop{background:#000b}summary{cursor:pointer}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:10%;background:#ffe6b9;color:#302615;padding:12px 20px;border-radius:12px;z-index:8;width:max-content;max-width:92%}#toast:empty{display:none}.seat{background:#191a1c;border:1px solid #ffffff18;border-radius:16px;padding:14px;overflow-wrap:anywhere}.lit{border-color:#dcb572;box-shadow:0 0 22px #ffca6317}.table{background:radial-gradient(ellipse,#233632,#14211f);border:5px double #846e4a;border-radius:130px;padding:23px 10px;margin:18px 0;min-height:214px;box-shadow:inset 0 0 50px #0008}.card{background:linear-gradient(135deg,#fff,#eee6d6);color:#191922;display:inline-grid;vertical-align:middle;align-content:space-between;text-align:left;font:bold 24px Georgia;width:clamp(53px,12vw,90px);aspect-ratio: .7;padding:7px;border-radius:9px;margin:3px;box-shadow:0 5px 10px #0005}.card i{font:normal 1.65em Georgia;text-align:center}.card:hover,.card.sel{background:#fff4d7;color:#151515}.card.sel{transform:translateY(-15px);outline:3px solid #edbd68}.red,.red:hover,.red.sel{color:#b43137}.mini{font-size:16px;width:49px}.hand{margin:24px 0 12px}.actions{display:flex;justify-content:center;gap:10px}.actions button{min-width:90px}.status{margin:12px 0}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}.big{font:42px Georgia;letter-spacing:6px;color:#f4cf89}.seat span{display:block}.pill{border-radius:40px;padding:5px 12px;border:1px solid #ffffff20;font-size:13px}.offline{color:#f89}.back{color:#d9b36f;letter-spacing:2px}.deal{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(-14px)}}
 @media(max-width:750px){.lobby{grid-template-columns:1fr;gap:20px}.art{max-width:250px}.box{padding:20px}header,footer{padding:13px 4%}main{padding:16px 0}.seat{padding:8px 2px;font-size:13px}.table{border-radius:48px;padding:16px 4px;min-height:180px}.row{gap:5px}.kicker{font-size:10px}.card{font-size:19px;padding:4px}.mini{width:40px;font-size:15px}button{padding:11px 9px}label{margin-top:13px}h1{font-size:38px}.wide{margin-top:17px}.hero p{display:none}nav{gap:2px}strong{font-size:16px}.actions button{min-width:75px}}
-header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} .tools{display:flex;justify-content:center;gap:10px;margin:12px auto 0}.tools button,.item button,.icons button{padding:6px 13px;font-size:14px}.item,.icons,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff16}.stats{margin:16px 0;justify-content:space-between}.stats b{font-size:13px}.avatar,.seat .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#443620;color:#ffda88}#preview .avatar{width:80px;height:80px;font-size:38px}dialog{padding:22px}dialog h2{overflow-wrap:anywhere}.seat{word-break:break-word}#problem{margin-bottom:0}#bulletin{max-width:750px;width:92%;margin:14px auto;padding:10px 16px;color:#efd496;background:#edbf6711;border-left:2px solid #e5bc72;white-space:pre-wrap;overflow-wrap:anywhere}#brand,h1{overflow-wrap:anywhere}textarea,select{display:block;width:100%;padding:12px;background:#101113;color:white;border-radius:10px;border:1px solid #454545;font:inherit}dialog .item input[type=checkbox]{width:20px;height:20px}.adminNav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.adminNav button{padding:11px 4px;font-size:14px}.item{overflow-wrap:anywhere}dialog{scrollbar-width:thin}label input{margin-top:4px}</style>
+header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} .tools{display:flex;justify-content:center;gap:10px;margin:12px auto 0}.tools button,.item button,.icons button{padding:6px 13px;font-size:14px}.item,.icons,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff16}.stats{margin:16px 0;justify-content:space-between}.stats b{font-size:13px}.avatar,.seat .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#443620;color:#ffda88}#preview .avatar{width:80px;height:80px;font-size:38px}dialog{padding:22px}dialog h2{overflow-wrap:anywhere}.seat{word-break:break-word}#problem{margin-bottom:0}#bulletin{max-width:750px;width:92%;margin:14px auto;padding:10px 16px;color:#efd496;background:#edbf6711;border-left:2px solid #e5bc72;white-space:pre-wrap;overflow-wrap:anywhere}#brand,h1{overflow-wrap:anywhere}textarea,select{display:block;width:100%;padding:12px;background:#101113;color:white;border-radius:10px;border:1px solid #454545;font:inherit}dialog .item input[type=checkbox]{width:20px;height:20px}.adminNav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.adminNav button{padding:11px 4px;font-size:14px}.item{overflow-wrap:anywhere}dialog{scrollbar-width:thin}label input{margin-top:4px}#talkBar{text-align:center;margin:10px auto 0;width:96%}#talkBar button{font-size:14px;padding:6px 12px}.voiceBtns,#members{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}#members button{font-size:12px;padding:4px 8px;border:0;border-radius:30px;margin-top:5px;color:#ebd3a3}#members button:disabled{opacity:.85}body:has(#talkBar:not([hidden])) main{min-height:62svh;padding-top:10px}</style>
 <header><strong id=brand><b>♠</b> 五张牌</strong><nav><button onclick="audioMenu()">♫ 声音</button><button id=account onclick="accountPage()">登录</button><button onclick="rules()">玩法</button><button onclick="historyView()">战绩</button><button id=home hidden onclick="location.href=location.pathname">大厅</button></nav></header><aside id=bulletin hidden></aside><div class=tools><button id=friends onclick="friends()">好友</button><button onclick="ranking()">积分榜</button><button id=quick hidden onclick="quick()">快捷聊天</button></div>
-<main id=app></main><footer><span id=net>好友牌室 · 3–4 人</span><span>仅供娱乐 · 积分无现金价值</span></footer>
+<section id=talkBar hidden></section><main id=app></main><footer><span id=net>好友牌室 · 3–4 人</span><span>仅供娱乐 · 积分无现金价值</span></footer>
 <div id=toast></div><dialog id=dlg><button style="float:right" class=link onclick="dlg.close()">关闭 ×</button><div id=body></div></dialog>
 <script>
 const $=s=>document.getElementById(s),app=$('app'),modes=['暗牌','明牌','明牌双倍'],L=localStorage
@@ -60,6 +60,7 @@ function endRoom(){if(confirm('结束房间？未完成的小局不计分。'))s
 function invite(){navigator.clipboard?.writeText(location.href).then(()=>msg('邀请链接已复制')).catch(()=>prompt('复制邀请链接',location.href))||prompt('复制邀请链接',location.href)}
 function btn(a,s,style=''){return `<button class="${style}" onclick="send('${a}')">${s}</button>`}
 function render(){
+ voiceUI()
  $('home').hidden=false;$('quick').hidden=g.stage==='end'
  const {players:p,i,n,stage:s,duel:d,turn:t,table,order}=g,me=p[i],mine=i===t,who=j=>pic(g.icons?.[j])+esc(p[j].name),result=g.history[0]
  let out=`<div class=row><span>房间 <b>${id}</b></span><span class=pill>${n}人 · ${modes[g.mode]}</span>${s==='wait'?'<button onclick="invite()">复制邀请</button>':s!=='end'&&!i?'<button class=link onclick="endRoom()">结束房间</button>':'<span></span>'}</div>`
@@ -365,6 +366,123 @@ async function notices(){
 }
 setInterval(notices,12000)
 setInterval(()=>chat(),1500)
+
+const talkBar=$('talkBar')
+let call=null
+function voiceUI(){
+ talkBar.hidden=!g||g.stage==='end'
+ if(talkBar.hidden){if(call)hang();return}
+ const c=call
+ if(!c){talkBar.innerHTML='<button onclick="connectVoice()">🎧 加入房间语音</button> <small>默认只听 · 不录音</small>';return}
+ talkBar.innerHTML='<div class=voiceBtns>'+(c.connected?c.paused?'<b>等待结算 · 语音暂停</b>':`<button class="${c.stream?'chosen':''}" onclick="microphone()">${c.stream?'● 关麦':c.ask?'正在授权…':'开麦'}</button><button onclick="toggleHear()">${c.quiet?'恢复收听':'静音全桌'}</button>`:'<small>正在连接语音…</small>')+'<button onclick="hang()">退出语音</button></div><div id=members></div>'
+ if(!c.connected||c.paused)return
+ for(const peer of c.peers){
+  const el=document.createElement('button')
+  el.textContent=(peer.seat===g.i?'我':g.players[peer.seat]?.name||'牌友')+' · '+(peer.paused?'暂停':c.muted.has(peer.seat)?'已静音':peer.mic?'开麦':'收听')
+  el.disabled=peer.seat===g.i
+  el.onclick=()=>{if(!c.muted.delete(peer.seat))c.muted.add(peer.seat);flush(c,peer.seat);voiceUI()}
+  $('members').append(el)
+ }
+}
+function flush(c,seat){
+ for(const src of c.playing)if(seat===undefined||src.seat===seat)src.stop()
+ if(seat===undefined)c.times={};else delete c.times[seat]
+}
+function toggleHear(){
+ call.quiet=!call.quiet;flush(call);call.ctx.resume();voiceUI()
+}
+function stopMic(c){
+ c.stream?.getTracks().forEach(t=>t.stop())
+ c.stream=null;c.input?.disconnect();c.processor?.disconnect()
+ if(c.processor)c.processor.port.onmessage=null
+ if(c.ws?.readyState===1)c.ws.send('off')
+}
+function hang(reason){
+ const c=call;if(!c)return
+ call=null;stopMic(c);c.ws?.close();flush(c);c.ctx.close().catch(()=>{})
+ voiceUI();if(reason)msg(reason)
+}
+async function connectVoice(){
+ if(call)return
+ if(!window.isSecureContext||!window.AudioContext)return msg('需要 HTTPS 和支持实时音频的浏览器')
+ const c=call={ctx:new AudioContext(),muted:new Set(),times:{},peers:[],playing:new Set(),received:0}
+ voiceUI()
+ try{
+  await c.ctx.resume()
+  const {seat,ticket}=await auth('voiceTicket',{id,user,key:token})
+  if(call!==c)return
+  const ws=c.ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/talk')
+  ws.binaryType='arraybuffer'
+  const timer=setTimeout(()=>{if(call===c&&!c.connected)hang('语音连接超时，请重新加入')},9000)
+  ws.onopen=()=>ws.send(JSON.stringify({room:id,seat,ticket}))
+  ws.onclose=e=>{clearTimeout(timer);if(call===c)hang(e.code===4002?'已在另一页面加入语音':'语音连接已断开，请重新加入')}
+  ws.onmessage=e=>{
+   if(call!==c)return
+   if(typeof e.data==='string'){
+    clearTimeout(timer)
+    const v=JSON.parse(e.data)
+    c.peers=v.peers;c.connected=true;c.paused=v.paused
+    if(c.paused){stopMic(c);flush(c)}
+    voiceUI();return
+   }
+   const i=new Uint8Array(e.data)[0]
+   if(c.paused||c.quiet||c.muted.has(i)||c.ctx.state!=='running')return
+   const pcm=new Int16Array(e.data.slice(1)),buf=c.ctx.createBuffer(1,pcm.length,16000)
+   const samples=buf.getChannelData(0)
+   for(let j=0;j<pcm.length;j++)samples[j]=pcm[j]/32768
+   const now=c.ctx.currentTime
+   if(!c.times[i]||c.times[i]<now)c.times[i]=now+.07
+   if(c.times[i]>now+.32)return
+   const src=c.ctx.createBufferSource();src.seat=i
+   src.buffer=buf;src.connect(c.ctx.destination);c.playing.add(src)
+   src.onended=()=>c.playing.delete(src);src.start(c.times[i]);c.times[i]+=buf.duration;c.received++
+  }
+ }catch(e){if(call===c)hang(e.message)}
+}
+async function microphone(){
+ const c=call
+ if(!c?.connected||c.paused||c.ask)return
+ if(c.stream){stopMic(c);voiceUI();return}
+ if(!navigator.mediaDevices?.getUserMedia||!c.ctx.audioWorklet)return msg('请使用支持麦克风的新版浏览器')
+ c.ask=true;voiceUI()
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})
+  if(c!==call||c.paused||document.hidden){stream.getTracks().forEach(t=>t.stop());return}
+  c.stream=stream
+  stream.getAudioTracks()[0].onended=()=>{if(c.stream===stream){stopMic(c);voiceUI()}}
+  if(!c.loaded){
+   const url=URL.createObjectURL(new Blob([`
+   class Capture extends AudioWorkletProcessor {
+    constructor(){super();this.data=new Int16Array(320);this.i=this.sum=this.count=this.phase=0}
+    process(inputs){
+     const a=inputs[0][0]
+     if(a)for(const v of a){
+      this.sum+=v;this.count++;this.phase+=16000
+      if(this.phase>=sampleRate){
+       this.phase-=sampleRate
+       this.data[this.i++]=Math.min(32767,Math.max(-32768,32767*this.sum/this.count))
+       this.sum=this.count=0
+       if(this.i===320){this.port.postMessage(this.data.buffer);this.i=0}
+      }
+     }
+     return true
+    }
+   }
+   registerProcessor('five-mic',Capture)`],{type:'application/javascript'}))
+   try{await c.ctx.audioWorklet.addModule(url);c.loaded=true}finally{URL.revokeObjectURL(url)}
+  }
+  if(call!==c||c.stream!==stream||c.paused)return
+  c.processor=new AudioWorkletNode(c.ctx,'five-mic')
+  c.processor.port.onmessage=e=>{if(c.stream===stream&&!c.paused&&c.ws.readyState===1&&c.ws.bufferedAmount<6400)c.ws.send(e.data)}
+  c.ws.send('on')
+  c.input=c.ctx.createMediaStreamSource(stream)
+  c.input.connect(c.processor).connect(c.ctx.destination)
+ }catch(e){stopMic(c);msg('麦克风不可用，请检查浏览器权限和设备')}
+ finally{c.ask=false;voiceUI()}
+}
+window.addEventListener('pagehide',()=>hang())
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&call?.stream){stopMic(call);voiceUI()}})
+document.addEventListener('click',()=>{if(call?.ctx.state==='suspended')call.ctx.resume()})
 
 async function start(){
  brand(await auth('site'))
