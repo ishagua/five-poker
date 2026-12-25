@@ -11,7 +11,7 @@ for f in "${files[@]}"; do test -s "$f";done
 "$app/node" test.js
 "$app/node" verify.js
 "$app/node" verify-settings.js
-backup=$(mktemp -d /root/five-v233-backup.XXXXXXXX)
+backup=$(mktemp -d /root/five-v234-backup.XXXXXXXX)
 echo "备份目录 $backup"
 for f in "${files[@]}";do
  if [[ -f $app/$f ]];then cp -a "$app/$f" "$backup/";fi
@@ -36,4 +36,4 @@ curl --noproxy '*' --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127
 cmp index.html "$backup/new.html"
 curl --noproxy '*' -fsS --resolve poker.derk.top:443:127.0.0.1 https://poker.derk.top/api -H 'Content-Type: application/json' -d '{"action":"site"}' | "$app/node" -e "if(typeof JSON.parse(require('fs').readFileSync(0,'utf8')).registration!=='boolean')process.exit(1)"
 trap - ERR
-echo 'V2.3.3 安装完成，请刷新浏览器。'
+echo 'V2.3.4 安装完成，请刷新浏览器。'
