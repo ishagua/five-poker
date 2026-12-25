@@ -56,6 +56,23 @@ function advance(g,i){
  }
  for(let k=1;k<=n;k++)if(active(g,(owner+k)%n))return g.turn=(owner+k)%n
 }
+function legalFinish(g,c,rest){
+ return g.duel.length||g.order.length||!(rest.length===1&&rest[0]===53||!rest.length&&c.length===1&&c[0]===53)
+}
+function automatic(g){
+ const i=g.turn,h=g.p[i].hand
+ if(waiting(g,i)&&g.duel.length>1)return {action:'no'}
+ const size=g.table.length||1
+ // At most five cards. Enumerate subsets to allow splitting groups and pairing jokers.
+ let best
+ for(let mask=1;mask<1<<h.length;mask++){
+  const cards=h.filter((_,j)=>mask&(1<<j))
+  if(cards.length!==size||combo(cards)<=combo(g.table))continue
+  if(!legalFinish(g,cards,h.filter(v=>!cards.includes(v))))continue
+  if(!best||combo(cards)<combo(best))best=cards
+ }
+ return best?{action:'play',cards:best}:{action:'pass'}
+}
 function move(g,i,{action:a,cards:c}){
  const {p,n,duel:d}=g,x=p[i]
  if(a==='end'){check(!i&&g.stage!=='end');g.stage='end';return}
@@ -77,7 +94,7 @@ function move(g,i,{action:a,cards:c}){
   check(combo(c)>=0,'只可出同点牌或王对')
   check(!g.table.length||c.length===g.table.length&&combo(c)>combo(g.table),'请用相同张数的更大牌')
   let rest=x.hand.filter(v=>!c.includes(v))
-  check(d.length||g.order.length||!(rest.length===1&&rest[0]===53||!rest.length&&c.length===1&&c[0]===53),'大王不压轴，请调整顺序')
+  check(legalFinish(g,c,rest),'大王不压轴，请调整顺序')
   g.spent=g.bonus;x.hand=rest;g.table=c;g.owner=i;g.passed=[]
   g.events.unshift({name:x.name,c})
   if(!rest.length&&active(g,i)){
@@ -92,9 +109,9 @@ function view(g,i){
  const {n,mode,stage,history,pack,round,dice,order=[],duel=[],p,rev}=g
  let live=stage==='play',visible=live&&(active(g,i)||waiting(g,i)||g.turn===i&&g.bonus)
  let team=visible&&mode&&duel.length===1&&p.every(x=>x.seen)&&!duel.includes(i)
- return {i,n,tier:g.tier??0,mode:mode?1:0,stage,history,pack,round,dice,order,duel,rev,left:g.deck.length,
+ return {i,n,limit:g.limit||0,remaining:visible&&g.deadline?Math.max(0,g.deadline-Date.now()):0,tier:g.tier??0,mode:mode?1:0,stage,history,pack,round,dice,order,duel,rev,left:g.deck.length,
  players:p.map(({name,score,hand},j)=>({name,score,count:visible?hand.length:null,
  cards:visible&&(j===i||team&&!duel.includes(j))?hand:null})),
  ...visible&&{turn:g.turn,ask:waiting(g,i),bonus:g.bonus,table:g.table,events:g.events.slice(0,4),owner:g.owner}}
 }
-module.exports={check,move,view,combo}
+module.exports={automatic,check,move,view,combo}

@@ -1,14 +1,19 @@
-# 五张牌 V2.4.0 · 房间实时语音
-本包从未安装实时语音的 V2.3 至 V2.3.5 升级，服务 five-poker，应用 /home/wwwroot/poker，Nginx 站点 /etc/nginx/sites-available/poker.derk.top。升级期间服务短暂停止，建议等全部房间结束。用 root 执行以下命令。
+# 五张牌 V2.4.1 · 出牌倒计时与超时代打
+
+房主可选择每次出牌 10、15、20、30、60 秒或不限时。新房默认 20 秒，旧房不限时。倒计时由服务器执行，最后 5 秒变色。断网、刷新和选择挑战都不会重置本次时限。超时仅代打一次，自由出牌出最小合法单张，接牌出最小的合法同型牌，可拆牌，无法接牌自动不要。系统不发起单挑、反挑，已有反挑时未表态者超时退出竞争。继续遵守普通局大王收尾限制。结算后仍由房主开启下一局。
+
+## 从 V2.4.0 升级
+
+适配 poker.derk.top 已安装实时语音的 V2.4.0。完整升级包已含依赖，直接从 Git 获取源码时需先执行 npm ci。等牌局结束后上传到 /root，使用 root 执行。
 
 ```bash
 cd /root
-tar xzf poker-v240.tar.gz
-cd poker-v240
+tar -xzf poker-v241.tar.gz
+cd poker-v241
 bash upgrade.sh
 ```
 
-脚本运行测试，备份数据库、代码和本站 Nginx 配置至 /root/five-v24-backup.*，在原 /api 位置前新增 /talk WebSocket 转发，检查 nginx -t 后平滑重载，再启游戏并通过本机 HTTPS 和 WSS 握手检查。失败会尝试恢复原程序与 Nginx 配置。保留原站点图标、账号、证书和 SMTP。完整升级包无需额外端口、npm 或外部语音服务。Git 克隆后需先运行 npm ci。若启用了 CDN，请允许 /talk 的 WebSocket 升级并禁用缓存。自定义 Nginx 布局或已安装 ws 时先核对脚本。升级后全员刷新页面。
+脚本运行测试，备份程序变更文件和数据库，短暂停服更新，验证 HTTP、HTTPS 和 WSS。失败时尝试恢复旧程序。无需修改 Nginx 或环境配置。升级后所有玩家刷新页面。
 
 ## 操作
 在等待房间或牌桌顶部点「加入房间语音」。默认只听，点「开麦」并允许麦克风后同桌已加入语音的人可以听到你。关麦释放麦克风。点击对方名字可单独静音，再次点击取消。静音全桌只影响自己听到的聊天，不会关闭自己的麦克风，不影响报牌。退出语音结束收发。切到后台会关麦。网络异常自动尝试重连三次，只恢复收听，需手动开麦。推荐使用新版 Chrome 或 Safari 和耳机，微信内置浏览器可能限制麦克风。
@@ -19,6 +24,6 @@ bash upgrade.sh
 
 ## 本地验证
 
-使用 Node.js 24，执行 `npm ci` 后运行 `node test.js && node verify.js && node verify-settings.js && node verify-talk.js`。用 `PORT=31924 DB=:memory: node server.js` 启动临时房间服务，在另一个终端运行 `python smoke-talk.py`，需要 Python Playwright 和 /usr/bin/chromium。此测试使用模拟麦克风和模拟异常关闭事件。
+使用 Node.js 24，执行 `npm ci` 后运行 `node test.js && node verify-clock.js && node verify.js && node verify-settings.js && node verify-talk.js`。用 `PORT=31924 DB=:memory: node server.js` 启动临时房间服务，在另一个终端运行 `python smoke-talk.py`，需要 Python Playwright 和 /usr/bin/chromium。此测试使用模拟麦克风和模拟异常关闭事件。
 
 本版沿用 V2.3.5 的三档积分、明暗牌同分、智能选牌、自动收尾及男女声报牌。语音聊天与报牌分别控制。
