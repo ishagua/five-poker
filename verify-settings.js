@@ -18,8 +18,9 @@ async function call(i,action,data={}){
 server.on('listening',async()=>{
  try{
  for(const a of ['config','saveMail','backup','resetPassword','roomInfo','saveSite','testMail'])for(let i of [0,2])assert.match((await call(i,a)).error,/登录|管理员/)
- const guest={key:'a'.repeat(48),n:3,mode:1,name:'g'}
+ const guest={key:'a'.repeat(48),n:3,mode:1,tier:2,name:'g'}
  const {id}=await call(0,'create',guest)
+ assert.equal((await call(1,'roomInfo',{room:id})).tier,2)
  assert.equal((await call(1,'roomInfo',{room:id})).players[0].name,'g')
  const x={title:'好友牌室',notice:'开局见',guest:false,registration:false,logo:''}
  assert.deepEqual(await call(1,'saveSite',x),x)

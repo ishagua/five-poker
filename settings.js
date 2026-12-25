@@ -36,7 +36,7 @@ module.exports=db=>{
   }
   if(a==='roomInfo'){
    const g=get(b.room);check(g,'房间不存在')
-   return {players:g.p.map(x=>({name:x.name,score:x.score})),mode:g.mode,n:g.n,pack:g.pack,round:g.round,stage:g.stage}
+   return {players:g.p.map(x=>({name:x.name,score:x.score})),mode:g.mode?1:0,tier:g.tier??0,n:g.n,pack:g.pack,round:g.round,stage:g.stage}
   }
   if(a==='saveSite'){
    const {title,notice,guest,registration,logo}=b

@@ -7,14 +7,20 @@ header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav but
 <main id=app></main><footer><span id=net>好友牌室 · 3–4 人</span><span>仅供娱乐 · 积分无现金价值</span></footer>
 <div id=toast></div><dialog id=dlg><button style="float:right" class=link onclick="dlg.close()">关闭 ×</button><div id=body></div></dialog>
 <script>
-const $=s=>document.getElementById(s),app=$('app'),modes=['暗牌','明牌','明牌双倍'],L=localStorage
-let g,n=4,mode=2,id=new URLSearchParams(location.search).get('room'),join=!!id,sel=[],busy=false,timer
+const $=s=>document.getElementById(s),app=$('app'),modes=['暗牌','明牌'],L=localStorage
+let g,n=4,mode=1,tier=0,id=new URLSearchParams(location.search).get('room'),join=!!id,sel=[],busy=false,timer
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')
 let token=L['key'+id]||key()
 function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
 function modal(s){$('body').innerHTML=s;$('dlg').showModal();$('dlg').scrollTop=0}
-function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。点一张自动选中同点牌，再点可逐张取消。若出牌后只剩一张且其余人全部过牌，系统自动打出尾牌。</p><b>普通局</b><p>按出完顺序记分，三人 +5 / −2 / −3，四人 +6 / −1 / −2 / −3。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢 5 分，明牌双倍为 10 分。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 20 分（三人房）或 30 分（四人房）。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
+const ranks={3:[[5,-2,-3],[9,-3,-6],[15,-5,-10]],4:[[6,-1,-2,-3],[12,-2,-4,-6],[18,-3,-6,-9]]}
+const levels=['低','中','高']
+function scoreInfo(n,t){
+ const a=ranks[n][t],u=a[0]*(n-1)
+ return '普通局 '+a.map(sign).join(' / ')+'<br>单挑 ±'+u+' · 联盟每人 ±'+a[0]+'<br>反挑每位输家 −'+2*u+' · 最高 +'+2*u*(n-1)
+}
+function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。点一张自动选中同点牌，再点可逐张取消。若出牌后只剩一张且其余人全部过牌，系统自动打出尾牌。</p><b>普通局</b><p>按出完顺序记分，房主选择低、中、高档，开房后固定。<br>'+scoreInfo(g?.n??n,g?.tier??tier)+'<br>明暗牌积分相同。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢普通局第一名的分值。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 单挑总分的两倍。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
 const sign=v=>v>0?'+'+v:v
 function historyView(){let h=g||!user&&JSON.parse(L.last||'null');modal('<h2>房间战绩</h2>'+(h?.history.length?'房间 '+esc(h.id)+h.history.map(t=>'<p><b>第 '+t.pack+' 副 · '+t.round+' 局　'+t.type+'</b><br>'+t.delta.map((v,i)=>esc(h.players[i].name)+' '+sign(v)).join('　')+'</p>').join(''):'暂无结算记录'))}
 function art(){return `<svg class="art" viewBox="0 0 540 292"><defs>
@@ -26,7 +32,7 @@ ${[-32,-16,16,32,0].sort((a,b)=>Math.abs(b)-Math.abs(a)).map((a,i)=>`<g transfor
 function lobby(){
  const name=$('nick')?.value??L.nick??'',code=$('code')?.value??id??''
  const opts=(values,current,field)=>values.map(([v,s])=>`<button class="${current===v?'chosen':''}" onclick="${field}=${v};lobby()">${s}</button>`).join('')
- app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>${esc(site.title)}</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(profileNick||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">单挑 ±${(n-1)*(mode===2?10:5)} 分　·　反挑每人 ${(n-1)*10} 分</div>`}<button class="primary wide" onclick="enter()">${!user&&!site.guest?'登录后继续':join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
+ app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>${esc(site.title)}</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(profileNick||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>积分档位</label><div class=row>${opts(levels.map((s,i)=>[i,s+'<br><small>'+ranks[n][i].slice(1).map(Math.abs).concat(ranks[n][i][0]).join('/')+'</small>']),tier,'tier')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">${scoreInfo(n,tier)}</div>`}<button class="primary wide" onclick="enter()">${!user&&!site.guest?'登录后继续':join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
 }
 function enter(){
  if(!user&&!site.guest)return accountPage()
@@ -40,7 +46,7 @@ async function send(action){
  if(busy&&action==='sync')return
  if(action!=='sync')busy=true
  try{
- let data=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,user,key:token,voice:speaker,name:L.nick,n,mode,rev:g?.rev,cards:sel}),signal:AbortSignal.timeout(6000)}).then(r=>r.json())
+ let data=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,user,key:token,voice:speaker,name:L.nick,n,mode,tier,rev:g?.rev,cards:sel}),signal:AbortSignal.timeout(6000)}).then(r=>r.json())
  if(data.error){msg(data.error);return}
  if(data.id&&(!g||data.rev>g.rev)){
  if(g&&((data.turn===data.i&&g.turn!==data.i)||(data.stage==='result'&&g.stage==='play')||(data.turn!=null&&data.duel.length>g.duel.length)))ping()
@@ -73,13 +79,14 @@ function btn(a,s,style=''){return `<button class="${style}" onclick="send('${a}'
 function render(){
  $('home').hidden=false;$('quick').hidden=g.stage==='end'
  const {players:p,i,n,stage:s,duel:d,turn:t,table,order}=g,me=p[i],mine=i===t,who=j=>pic(g.icons?.[j])+esc(p[j].name),result=g.history[0]
- let out=`<div class=row><span>房间 <b>${id}</b></span><span class=pill>${n}人 · ${modes[g.mode]}</span>${s==='wait'?'<button onclick="invite()">复制邀请</button>':s!=='end'&&!i?'<button class=link onclick="endRoom()">结束房间</button>':'<span></span>'}</div>`
+ let out=`<div class=row><span>房间 <b>${id}</b></span><span class=pill>${n}人 · ${modes[g.mode]} · ${levels[g.tier]}档</span>${s==='wait'?'<button onclick="invite()">复制邀请</button>':s!=='end'&&!i?'<button class=link onclick="endRoom()">结束房间</button>':'<span></span>'}</div>`
  if(s==='wait'){
+ out+='<div class="status muted">'+scoreInfo(n,g.tier)+'</div>'
  out+=`<div class=box style="margin:38px auto;text-align:center"><small>邀请好友输入房间号</small><div class=big>${id}</div><p>已入座 ${p.length} / ${n}</p><div class=scores>${Array.from({length:n},(_,j)=>'<div class=seat>'+(p[j]?who(j)+(j===0?' ♛':''):'等待加入')+'</div>').join('')}</div>${!i&&p.length===n?btn('deal','掷骰开局','wide primary'):'<small>等待'+(p.length<n?'好友加入':'房主开局')+'</small>'}</div>`
  }else if(s!=='play'){
  out+='<h2>'+(s==='end'?'房间已结束':who(result.w)+' 获胜 · '+result.type)+'</h2><div class=scores>'+p.map((x,j)=>`<div class=seat>${who(j)}<h2>${sign(x.score)}</h2>${s==='end'?'累计积分':'本局 '+sign(result.delta[j])}</div>`).join('')+'</div><div>'+(s==='end'?'<button onclick="location.href=location.pathname">返回大厅</button>':i?'等待房主继续':btn('deal',g.left?'下一小局':'重新洗牌 · 继续','primary'))+'</div>'
  }else{
- out+=`<div class="status muted">第 ${g.pack} 副 · 第 ${g.round} 局　余 ${g.left} 张　<b>${d.length>1?'反挑 · 每人 '+(n-1)*10:d.length?'单挑 ±'+(n-1)*(g.mode===2?10:5):'普通局'}</b></div><div class=row>`
+ out+=`<div class="status muted">第 ${g.pack} 副 · 第 ${g.round} 局　余 ${g.left} 张　<b>${d.length>1?'反挑 · 每人 '+(n-1)*2*ranks[n][g.tier][0]:d.length?'单挑 ±'+(n-1)*ranks[n][g.tier][0]:'普通局'}</b></div><div class=row>`
  for(let k=1;k<n;k++){
  let j=(i+k)%n,x=p[j]
  out+=`<div class="seat ${t===j?'lit':''}">${who(j)} <b>${sign(x.score)}</b><span>${order.includes(j)?'第 '+(order.indexOf(j)+1)+' 名':x.count===null?'比赛中':(d.includes(j)?(d[0]===j?'单挑 ':'反挑 '):'')+(x.cards?x.cards.map(face).join(' '):x.count+' 张')}</span></div>`
@@ -330,7 +337,7 @@ async function passwordSave(target){
 async function roomPanel(room){
  try{
  const r=await auth('roomInfo',{room:String(room)})
- popup(`${backAdmin}<h2>房间 ${room}</h2><p>${modes[r.mode]} · ${r.n} 人 · 第 ${r.pack} 副 / 第 ${r.round||0} 局</p>
+ popup(`${backAdmin}<h2>房间 ${room}</h2><p>${modes[r.mode]} · ${levels[r.tier]}档 · ${r.n} 人 · 第 ${r.pack} 副 / 第 ${r.round||0} 局</p>
  ${r.players.map((p,i)=>'<div class=item>'+esc(p.name)+(i?'':' · 房主')+'<b>'+sign(p.score)+'</b></div>').join('')}
  <button class=wide onclick="moderate(${room})">解散房间</button>`)
  }catch(e){warn(e)}

@@ -35,7 +35,7 @@ module.exports=require('http').createServer(async(req,res)=>{
   }
   if(a==='profile'&&reply?.uid)reply.speaker=speaker('uid:'+reply.uid)
   if(reply)return res.end(JSON.stringify(reply))
-  let {id,key,n,mode}=b,name=String(b.name||'').trim().slice(0,10)
+  let {id,key,n,mode,tier=0}=b,name=String(b.name||'').trim().slice(0,10)
   if(a==='setSpeaker'&&u){
    check(['male','female'].includes(b.voice))
    db.prepare('INSERT OR REPLACE INTO speakers VALUES(?,?)').run('uid:'+u.uid,b.voice)
@@ -46,9 +46,9 @@ module.exports=require('http').createServer(async(req,res)=>{
   if(u){key='uid:'+u.uid;name=u.nick}
   let g
   if(a==='create'){
-   check([3,4].includes(n)&&[0,1,2].includes(mode))
+   check([3,4].includes(n)&&[0,1].includes(mode)&&[0,1,2].includes(tier))
    do{id=String(crypto.randomInt(100000,1000000))}while(get(id))
-   g={p:[],deck:[],history:[],rev:0,stage:'wait',pack:0,n,mode}
+   g={p:[],deck:[],history:[],rev:0,stage:'wait',pack:0,n,mode,tier}
   }else{check(typeof id==='string'&&(g=get(id)),'房间不存在')}
   const previous=g.history.length
   let i=g.p.findIndex(x=>x.key===key)

@@ -21,10 +21,12 @@ function deal(g){
  for(let i=0;i<n*5&&g.deck.length;i++)p[(i+g.first)%n].hand.push(g.deck.pop())
  p.forEach(x=>x.hand.sort((a,b)=>a-b))
 }
+const ranks={3:[[5,-2,-3],[9,-3,-6],[15,-5,-10]],4:[[6,-1,-2,-3],[12,-2,-4,-6],[18,-3,-6,-9]]}
 function settle(g,w){
  const {n,p,duel:d,order}=g
- let unit=(n-1)*(d.length>1||g.mode===2?10:5)
- let delta=p.map((x,i)=>!d.length?(n===4?[6,-1,-2,-3]:[5,-2,-3])[order.indexOf(i)]:
+ const points=ranks[n][g.tier??0]
+ const unit=points[0]*(n-1)*(d.length>1?2:1)
+ let delta=p.map((x,i)=>!d.length?points[order.indexOf(i)]:
  d.length===1?(i===d[0]?unit:-unit/(n-1))*(w===d[0]?1:-1):
  !d.includes(i)?0:i===w?unit*(d.length-1):-unit)
  p.forEach((x,i)=>x.score+=delta[i])
@@ -90,7 +92,7 @@ function view(g,i){
  const {n,mode,stage,history,pack,round,dice,order=[],duel=[],p,rev}=g
  let live=stage==='play',visible=live&&(active(g,i)||waiting(g,i)||g.turn===i&&g.bonus)
  let team=visible&&mode&&duel.length===1&&p.every(x=>x.seen)&&!duel.includes(i)
- return {i,n,mode,stage,history,pack,round,dice,order,duel,rev,left:g.deck.length,
+ return {i,n,tier:g.tier??0,mode:mode?1:0,stage,history,pack,round,dice,order,duel,rev,left:g.deck.length,
  players:p.map(({name,score,hand},j)=>({name,score,count:visible?hand.length:null,
  cards:visible&&(j===i||team&&!duel.includes(j))?hand:null})),
  ...visible&&{turn:g.turn,ask:waiting(g,i),bonus:g.bonus,table:g.table,events:g.events.slice(0,4),owner:g.owner}}

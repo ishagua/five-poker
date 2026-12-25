@@ -1,7 +1,7 @@
 const {move,view,combo}=require('./game'),assert=require('assert')
 let games=0
-for(let n of [3,4])for(let mode of [0,1,2]){
- let g={n,mode,p:Array.from({length:n},(_,i)=>({name:'P'+i,score:0})),deck:[],stage:'wait',history:[],pack:0}
+for(let n of [3,4])for(let tier of [0,1,2])for(let mode of [0,1]){
+ let g={n,mode,tier,p:Array.from({length:n},(_,i)=>({name:'P'+i,score:0})),deck:[],stage:'wait',history:[],pack:0}
  for(let k=0;k<500;k++){
  move(g,0,{action:'deal'})
  if(!k)assert(g.dice)
@@ -61,3 +61,19 @@ g=table([[0,1,6],[2,4],[7,8]],[0,2])
 act(0,'play',[0,1]);act(2,'pass')
 assert.deepEqual(g.history[0].delta,[20,0,-20])
 console.log('last-card rules passed')
+for(const n of [3,4])for(const tier of [0,1,2])for(const mode of [0,1]){
+ const ids=Array.from({length:n},(_,i)=>i)
+ const base=(n===3?[5,9,15]:[6,12,18])[tier]
+ const unit=base*(n-1)
+ function finish(d,expected){
+  g=table(ids.map(i=>[i]),d,d.length?[]:ids.slice(1,-1))
+  Object.assign(g,{mode,tier})
+  act(0,'play',[0])
+  assert.deepEqual(g.history[0].delta,expected)
+ }
+ finish([],n===3?[[-2,5,-3],[-3,9,-6],[-5,15,-10]][tier]:[-2,6,-1,-3].map(x=>x*(tier+1)))
+ finish([0],ids.map(i=>i?-base:unit))
+ finish([1],ids.map(i=>i===1?-unit:base))
+ for(let m=2;m<=n;m++)finish(ids.slice(0,m),ids.map(i=>i>=m?0:i?-2*unit:2*unit*(m-1)))
+}
+console.log('all score tiers passed')
