@@ -67,7 +67,7 @@ function move(g,i,{action:a,cards:c}){
   else if(d.length>1)return advance(g,i)
   return
  }
- check(!waiting(g,i)||!d.length,'请先选择是否反挑')
+ check(!waiting(g,i)||d.length<2,'请先选择是否反挑')
  check(active(g,i)||g.bonus)
  if(a==='pass'){
   check(g.table.length,'自由出牌必须出牌')

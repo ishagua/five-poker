@@ -20,7 +20,7 @@ function scoreInfo(n,t){
  const a=ranks[n][t],u=a[0]*(n-1)
  return '普通局 '+a.map(sign).join(' / ')+'<br>单挑 ±'+u+' · 联盟每人 ±'+a[0]+'<br>反挑每位输家 −'+2*u+' · 最高 +'+2*u*(n-1)
 }
-function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。点一张自动选中同点牌，再点可逐张取消。若出牌后只剩一张且其余人全部过牌，系统自动打出尾牌。</p><b>普通局</b><p>按出完顺序记分，房主选择低、中、高档，开房后固定。<br>'+scoreInfo(g?.n??n,g?.tier??tier)+'<br>明暗牌积分相同。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢普通局第一名的分值。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 单挑总分的两倍。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
+function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。点一张自动选中同点牌，再点可逐张取消。若出牌后只剩一张且其余人全部过牌，系统自动打出尾牌。</p><b>普通局</b><p>按出完顺序记分，房主选择低、中、高档，开房后固定。<br>'+scoreInfo(g?.n??n,g?.tier??tier)+'<br>明暗牌积分相同。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。面对单挑，直接出牌或不要即放弃反挑。已有别人反挑时，选不反挑将退出竞争。单挑者对其余人，任一人出完即结算，每名队员输赢普通局第一名的分值。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 单挑总分的两倍。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
 const sign=v=>v>0?'+'+v:v
 function historyView(){let h=g||!user&&JSON.parse(L.last||'null');modal('<h2>房间战绩</h2>'+(h?.history.length?'房间 '+esc(h.id)+h.history.map(t=>'<p><b>第 '+t.pack+' 副 · '+t.round+' 局　'+t.type+'</b><br>'+t.delta.map((v,i)=>esc(h.players[i].name)+' '+sign(v)).join('　')+'</p>').join(''):'暂无结算记录'))}
 function art(){return `<svg class="art" viewBox="0 0 540 292"><defs>
@@ -94,9 +94,9 @@ function render(){
  out+='</div>'
  if(t==null)out+='<div class=table><h2>'+(order.includes(i)?'你获得第 '+(order.indexOf(i)+1)+' 名':'你已退出竞争')+'</h2>等待本局结算</div>'
  else{
- out+=`<div class=table><small>${g.dice?'骰点 '+p.map((x,j)=>who(j)+g.dice[j]).join(' · '):'花色不比大小'}</small><div class="status deal">${table.length?who(g.owner)+'　'+table.map(c=>card(c,true)).join(''):'自由出牌'}</div><div class=muted>${g.events.map(e=>typeof e==='string'?esc(e):esc(e.name)+' '+e.c.map(face).join('')).join(' · ')}</div><b>${mine?(g.bonus?'最后一次自由出牌':'轮到你了'):'等待 '+who(t)}</b></div>
+ out+=`<div class=table><small>${g.dice?'骰点 '+p.map((x,j)=>who(j)+g.dice[j]).join(' · '):'花色不比大小'}</small><div class="status deal">${table.length?who(g.owner)+'　'+table.map(c=>card(c,true)).join(''):'自由出牌'}</div><div class=muted>${g.events.map(e=>typeof e==='string'?esc(e):esc(e.name)+' '+e.c.map(face).join('')).join(' · ')}</div><b>${mine?(g.bonus?'最后一次自由出牌':g.ask&&d.length===1?'直接出牌或不要即放弃反挑':'轮到你了'):'等待 '+who(t)}</b></div>
  <div>${who(i)} · <b>${sign(me.score)} 分</b></div><div class=hand>${me.cards.map(c=>card(c)).join('')}</div><div class=actions>`
- if(mine)out+=g.ask&&d.length?btn('no','不反挑')+btn('yes','反挑','primary'):(g.ask?btn('yes','单挑'):'')+(table.length?btn('pass','不要'):'')+btn('play','出牌','primary')
+ if(mine)out+=g.ask&&d.length>1?btn('no','不反挑')+btn('yes','反挑','primary'):(g.ask?btn('yes',d.length?'反挑':'单挑'):'')+(table.length?btn('pass','不要'):'')+btn('play','出牌','primary')
  out+='</div>'
  }
  }

@@ -14,7 +14,7 @@ for(let n of [3,4])for(let tier of [0,1,2])for(let mode of [0,1]){
  if(t.turn===undefined)assert(!t.events&&!t.table&&t.players.every(x=>!x.cards))
  if(!mode||g.duel.length!==1||g.duel.includes(j)||!g.p.every(x=>x.seen))assert(t.players.every((x,b)=>b===j||!x.cards))
  }
- if(v.ask&& (g.duel.length||Math.random()<.18)){
+ if(v.ask&& (g.duel.length>1||Math.random()<.18)){
  move(g,i,{action:!g.duel.length||Math.random()<.45?'yes':'no'});continue
  }
  let opts=[]
@@ -77,3 +77,23 @@ for(const n of [3,4])for(const tier of [0,1,2])for(const mode of [0,1]){
  for(let m=2;m<=n;m++)finish(ids.slice(0,m),ids.map(i=>i>=m?0:i?-2*unit:2*unit*(m-1)))
 }
 console.log('all score tiers passed')
+for(const action of ['play','pass']){
+ g=table([[0,1,2],[4,5],[8,9],[12,13]],[0])
+ g.deck=[];g.mode=1
+ g.p.slice(1).forEach(x=>x.seen=false)
+ act(0,'play',[0])
+ assert.throws(()=>act(1,'play',[4,5]))
+ assert(view(g,1).ask)
+ act(1,action,[4])
+ assert(!view(g,1).ask&&view(g,2).ask&&!view(g,1).players[2].cards)
+ const copy=structuredClone(g)
+ act(2,'yes')
+ act(2,'pass')
+ assert.throws(()=>act(3,'pass'))
+ act(3,'no')
+ assert.deepEqual(g.duel,[0,2])
+ g=copy
+ act(2,'pass');act(3,'pass')
+ assert(view(g,1).players[2].cards)
+}
+console.log('direct play and pass passed')
