@@ -1,0 +1,44 @@
+const {move,view,combo}=require('./game'),assert=require('assert')
+let games=0
+for(let n of [3,4])for(let mode of [0,1,2]){
+ let g={n,mode,p:Array.from({length:n},(_,i)=>({name:'P'+i,score:0})),deck:[],stage:'wait',history:[],pack:0}
+ for(let k=0;k<500;k++){
+ move(g,0,{action:'deal'})
+ if(!k)assert(g.dice)
+ let steps=0
+ while(g.stage==='play'){
+ assert(++steps<150)
+ const i=g.turn,v=view(g,i),h=g.p[i].hand
+ for(let j=0;j<n;j++){
+ const t=view(g,j)
+ if(t.turn===undefined)assert(!t.events&&!t.table&&t.players.every(x=>!x.cards))
+ if(!mode||g.duel.length!==1||g.duel.includes(j)||!g.p.every(x=>x.seen))assert(t.players.every((x,b)=>b===j||!x.cards))
+ }
+ if(v.ask&& (g.duel.length||Math.random()<.18)){
+ move(g,i,{action:!g.duel.length||Math.random()<.45?'yes':'no'});continue
+ }
+ let opts=[]
+ for(let mask=1;mask<1<<h.length;mask++){
+ let c=h.filter((_,j)=>mask>>j&1)
+ if(combo(c)<0||g.table.length&&(c.length!==g.table.length||combo(c)<=combo(g.table)))continue
+ if(!g.duel.length&&!g.order.length&&h.includes(53)&&!c.includes(53)&&c.length===h.length-1)continue
+ opts.push(c)
+ }
+ if(g.table.length&&(!opts.length||Math.random()<.2))move(g,i,{action:'pass'})
+ else move(g,i,{action:'play',cards:opts[Math.floor(Math.random()*opts.length)]})
+ }
+ assert.equal(g.p.reduce((s,x)=>s+x.score,0),0)
+ games++
+ }
+}
+console.log(games,'rounds passed')
+let g={stage:'play',turn:1,n:4,duel:[0],p:[[1,2],[53,40,7],[4,5],[3,8]].map((hand,i)=>({hand,seen:i===0})),passed:[],order:[],table:[0],owner:0,events:[],deck:[]}
+function act(i,action,cards){move(g,i,{action,cards})}
+act(1,'no');act(1,'play',[53]);act(2,'yes');act(2,'pass');act(3,'no');act(0,'pass')
+assert(g.bonus&&g.turn===1)
+act(1,'play',[40]);act(2,'pass');act(0,'pass')
+assert(!g.bonus&&g.turn===2&&!g.table.length)
+assert(!view(g,1).events)
+g.duel=[];g.p[2].hand=[5,53]
+assert.throws(()=>act(2,'play',[5]),/大王/)
+console.log('bonus and joker passed')
