@@ -2,7 +2,7 @@ const {check}=require('./game')
 const crypto=require('crypto')
 const nickOK=s=>typeof s==='string'&&/^[a-zA-Z0-9_\u4e00-\u9fff]{2,10}$/.test(s)
 const phrases=['大家好！','好牌！','稍等一下','轮到你啦','再来一局','👍','😂','👏','😎','🤝']
-module.exports=db=>{
+module.exports=(db,settings)=>{
  const q=s=>db.prepare(s)
  db.exec(`
  CREATE TABLE IF NOT EXISTS people(id INTEGER PRIMARY KEY,nick TEXT UNIQUE COLLATE NOCASE,icon TEXT DEFAULT '♠',seen INTEGER DEFAULT 0,blocked INTEGER DEFAULT 0);
@@ -37,15 +37,10 @@ module.exports=db=>{
   limits.set(k,v);check(++v.num<=n,'操作频繁，请稍后再试')
  }
  async function email(name,ip){
-  const env=process.env
-  check(env.SMTP_HOST&&env.SMTP_FROM&&env.SMTP_USER&&env.SMTP_PASS,'请联系房主配置邮件服务')
   limit('mail'+ip,5,600000);limit(name,1,60000)
   for(const [k,v] of codes)if(v.until<Date.now())codes.delete(k)
   const code=String(crypto.randomInt(100000,1000000))
-  const port=Number(env.SMTP_PORT||465)
-  const transport=require('nodemailer').createTransport({host:env.SMTP_HOST,port,secure:port===465,requireTLS:true,auth:{user:env.SMTP_USER,pass:env.SMTP_PASS},connectionTimeout:10000,socketTimeout:15000})
-  try{await transport.sendMail({from:env.SMTP_FROM,to:name,subject:'五张牌 · 注册验证',text:'验证码 '+code+'，10 分钟内有效。请勿转发。若非本人操作请忽略。'})}
-  catch{throw Error('邮件发送失败，请检查发信配置')}
+  await settings.deliver(name,settings.site().title+' · 注册验证','验证码 '+code+'，10 分钟内有效。请勿转发。若非本人操作请忽略。')
   codes.set(name,{code,until:Date.now()+600000,tries:0})
  }
  function verify(name,b){

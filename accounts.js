@@ -2,7 +2,7 @@ const crypto=require('node:crypto'),derive=require('node:util').promisify(crypto
 const random=()=>crypto.randomBytes(32).toString('hex')
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex')
 const {check}=require('./game')
-module.exports=(db,social)=>{
+module.exports=(db,social,settings)=>{
  db.exec(`CREATE TABLE IF NOT EXISTS accounts(uid INTEGER PRIMARY KEY,username TEXT UNIQUE,salt TEXT,pw BLOB);
  CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid INTEGER,expires INTEGER);
  CREATE TABLE IF NOT EXISTS seats(uid INTEGER,room TEXT,PRIMARY KEY(uid,room));`)
@@ -16,6 +16,7 @@ module.exports=(db,social)=>{
   if(['login','register','code'].includes(a)){
    const name=String(b.username||'').trim().toLowerCase(),pass=b.password
    const mail=/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(name)&&name.length<=128
+   if(a!=='login')check(settings.site().registration,'注册已关闭')
    if(a!=='login')check(mail,'请输入有效的邮箱地址')
    if(a==='code'){await social.email(name,req.headers['x-real-ip']||req.socket.remoteAddress);return {reply:{}}}
    check(mail||/^[a-z0-9_\u4e00-\u9fff]{2,10}$/.test(name),'账号为 2–10 位汉字、字母、数字或下划线')
@@ -30,17 +31,20 @@ module.exports=(db,social)=>{
    let pw
    try{pw=await derive(pass,salt,64,{N:32768,r:8,p:3,maxmem:67108864})}finally{running--}
    if(a==='register'){
+    check(settings.site().registration,'注册已关闭')
     social.verify(name,b)
     check(db.prepare('INSERT OR IGNORE INTO accounts(username,salt,pw) VALUES(?,?,?)').run(name,salt,pw).changes,'账号已被使用')
     row=db.prepare('SELECT uid FROM accounts WHERE username=?').get(name)
     db.prepare('INSERT INTO people(id,nick) VALUES(?,?)').run(row.uid,b.nick)
-   }else check(row&&crypto.timingSafeEqual(pw,row.pw),'账号或密码错误')
+   }else check(row&&db.prepare("SELECT salt FROM accounts WHERE uid=?").get(row.uid)?.salt===row.salt&&crypto.timingSafeEqual(pw,row.pw),'账号或密码错误')
    check(!social.person(row.uid)?.blocked,'账号已停用')
    const t=random()
    db.prepare('DELETE FROM sessions WHERE expires<=? OR token=?').run(Date.now(),token)
    db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(t),row.uid,Date.now()+2592000000)
    cookie(t);return {reply:{username:name}}
   }
+  const setting=await settings.api(u,b,token,get)
+  if(setting)return {reply:setting}
   const result=social.api(u,b,get)
   if(result)return {reply:result}
   if(a==='profile'){

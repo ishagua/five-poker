@@ -3,12 +3,12 @@ const db=new DatabaseSync(process.env.DB||'rooms.sqlite')
 db.exec('CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY,data TEXT)')
 const get=id=>JSON.parse(db.prepare('SELECT data FROM rooms WHERE id=?').get(id)?.data||'null')
 db.exec('CREATE TABLE IF NOT EXISTS accounts(uid INTEGER PRIMARY KEY,username TEXT UNIQUE,salt TEXT,pw BLOB)')
-const social=require('./social')(db),account=require('./accounts')(db,social)
+const settings=require('./settings')(db),social=require('./social')(db,settings),account=require('./accounts')(db,social,settings)
 const chats=new Map()
 const sounds=Object.fromEntries(['turn','music','voice'].map(k=>[k,require('fs').readFileSync(__dirname+'/'+k+'.mp3')]))
 const html=require('fs').readFileSync(__dirname+'/index.html')
 module.exports=require('http').createServer(async(req,res)=>{
- res.setHeader('Cache-Control','no-store')
+ res.setHeader('Cache-Control','no-store');res.setHeader('X-Frame-Options','DENY')
  if(req.method==='GET'&&['/api?turn','/api?music','/api?voice'].includes(req.url)){
   res.setHeader('Content-Type','audio/mpeg');res.setHeader('Cache-Control','private,max-age=86400')
   return res.end(sounds[req.url.slice(5)])
@@ -21,6 +21,13 @@ module.exports=require('http').createServer(async(req,res)=>{
   for await(const chunk of req){raw+=chunk;check(raw.length<8000)}
   const b=JSON.parse(raw),a=b.action
   const {reply,u}=await account(req,res,b,get)
+  if(a==='backup'&&reply?.file){
+   const fs=require('fs'),stream=fs.createReadStream(reply.file)
+   res.setHeader('Content-Type','application/vnd.sqlite3')
+   res.setHeader('Content-Disposition','attachment; filename="five-'+Date.now()+'.sqlite"')
+   require('stream').pipeline(stream,res,()=>fs.rm(reply.dir,{recursive:true,force:true},()=>{}))
+   return
+  }
   if(reply)return res.end(JSON.stringify(reply))
   let {id,key,n,mode}=b,name=String(b.name||'').trim().slice(0,10)
   check(typeof key==='string'&&/^[a-f0-9]{48}$/.test(key))
@@ -45,6 +52,7 @@ module.exports=require('http').createServer(async(req,res)=>{
    return res.end(JSON.stringify(g.stage==='play'&&view(g,i).turn==null?{}:{line}))
   }
   if(i<0){
+   check(u||settings.site().guest,'游客入口已关闭，请登录')
    check(['create','join'].includes(a)&&g.stage==='wait'&&g.p.length<g.n,'无法加入，请检查座位或原浏览器')
    check(name&&!g.p.some(x=>x.name===name),'请使用未重复的昵称')
    i=g.p.push({key,name,score:0})-1

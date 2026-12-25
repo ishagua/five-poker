@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0e10;color:#f6f1e8;font:15px/1.6 system-ui,sans-serif;min-height:100svh;background-image:radial-gradient(ellipse at 45% 45%,#30291f66,transparent 70%)}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{max-width:1260px;margin:auto;padding:24px 5%}header{border-bottom:1px solid #ffffff12}footer,small,.muted{color:#aaa59d;font-size:13px}strong{font-size:20px;letter-spacing:3px}b,em,.gold{color:#ecc782}em{font:italic 16px Georgia}button,input{font:inherit;border-radius:11px;padding:12px 18px;background:#ffffff06;color:inherit;border:1px solid #ffffff22;min-width:0}button{cursor:pointer;transition:.18s}button:hover,.chosen{background:#d8ab5520;border-color:#e4bd73;color:#f1cf93}button:disabled{opacity:.45;cursor:default}.primary{background:linear-gradient(115deg,#ffe5ac,#d6a453);color:#251a09;border:0;font-weight:700;box-shadow:0 5px 24px #cf96351c}.primary:hover{color:#15120e;background:#ffe1a0}nav button,.link{background:none;border:none;padding:7px;color:#ccc7be}main{width:min(1080px,91%);margin:auto;text-align:center;min-height:76svh;display:grid;align-content:center;padding:35px 0}.lobby{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%}.box,dialog{background:linear-gradient(140deg,#232323,#161719);border:1px solid #ffffff1c;box-shadow:0 20px 70px #0004;border-radius:24px;padding:32px;text-align:left}.box{max-width:450px;width:100%;margin:auto}.row>*{flex:1}input{display:block;width:100%;background:#101113;outline-color:#dcb369}label{display:block;color:#bdb6ac;margin:21px 0 8px;font-size:13px}.wide{width:100%;margin-top:25px}.tabs{border-bottom:1px solid #ffffff19;gap:0}.tabs button{background:none;border:none;border-radius:0;color:#999;padding:9px}.tabs .chosen{border-bottom:2px solid;color:#f0cd8a}.art{width:100%;max-width:540px;display:block;margin:auto;filter:drop-shadow(0 18px 16px #0007)}h1{font:700 clamp(46px,6vw,78px) serif;letter-spacing:.17em;margin:0 0 10px;padding-left:.17em;color:#f6dba4}.kicker{font:12px Georgia;letter-spacing:5px;color:#cfa565}h2{margin:8px 0 18px}dialog{color:inherit;width:min(500px,93%);max-height:85svh;overflow:auto}dialog::backdrop{background:#000b}summary{cursor:pointer}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:10%;background:#ffe6b9;color:#302615;padding:12px 20px;border-radius:12px;z-index:8;width:max-content;max-width:92%}#toast:empty{display:none}.seat{background:#191a1c;border:1px solid #ffffff18;border-radius:16px;padding:14px;overflow-wrap:anywhere}.lit{border-color:#dcb572;box-shadow:0 0 22px #ffca6317}.table{background:radial-gradient(ellipse,#233632,#14211f);border:5px double #846e4a;border-radius:130px;padding:23px 10px;margin:18px 0;min-height:214px;box-shadow:inset 0 0 50px #0008}.card{background:linear-gradient(135deg,#fff,#eee6d6);color:#191922;display:inline-grid;vertical-align:middle;align-content:space-between;text-align:left;font:bold 24px Georgia;width:clamp(53px,12vw,90px);aspect-ratio: .7;padding:7px;border-radius:9px;margin:3px;box-shadow:0 5px 10px #0005}.card i{font:normal 1.65em Georgia;text-align:center}.card:hover,.card.sel{background:#fff4d7;color:#151515}.card.sel{transform:translateY(-15px);outline:3px solid #edbd68}.red,.red:hover,.red.sel{color:#b43137}.mini{font-size:16px;width:49px}.hand{margin:24px 0 12px}.actions{display:flex;justify-content:center;gap:10px}.actions button{min-width:90px}.status{margin:12px 0}.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:20px 0}.big{font:42px Georgia;letter-spacing:6px;color:#f4cf89}.seat span{display:block}.pill{border-radius:40px;padding:5px 12px;border:1px solid #ffffff20;font-size:13px}.offline{color:#f89}.back{color:#d9b36f;letter-spacing:2px}.deal{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(-14px)}}
 @media(max-width:750px){.lobby{grid-template-columns:1fr;gap:20px}.art{max-width:250px}.box{padding:20px}header,footer{padding:13px 4%}main{padding:16px 0}.seat{padding:8px 2px;font-size:13px}.table{border-radius:48px;padding:16px 4px;min-height:180px}.row{gap:5px}.kicker{font-size:10px}.card{font-size:19px;padding:4px}.mini{width:40px;font-size:15px}button{padding:11px 9px}label{margin-top:13px}h1{font-size:38px}.wide{margin-top:17px}.hero p{display:none}nav{gap:2px}strong{font-size:16px}.actions button{min-width:75px}}
-header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} .tools{display:flex;justify-content:center;gap:10px;margin:12px auto 0}.tools button,.item button,.icons button{padding:6px 13px;font-size:14px}.item,.icons,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff16}.stats{margin:16px 0;justify-content:space-between}.stats b{font-size:13px}.avatar,.seat .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#443620;color:#ffda88}#preview .avatar{width:80px;height:80px;font-size:38px}dialog{padding:22px}dialog h2{overflow-wrap:anywhere}.seat{word-break:break-word}#problem{margin-bottom:0}</style>
-<header><strong><b>♠</b> 五张牌</strong><nav><button onclick="audioMenu()">♫ 声音</button><button id=account onclick="accountPage()">登录</button><button onclick="rules()">玩法</button><button onclick="historyView()">战绩</button><button id=home hidden onclick="location.href=location.pathname">大厅</button></nav></header><div class=tools><button id=friends onclick="friends()">好友</button><button onclick="ranking()">积分榜</button><button id=quick hidden onclick="quick()">快捷聊天</button></div>
+header{flex-wrap:wrap}input{accent-color:#ebbc72}@media(max-width:480px){nav button{padding:5px;font-size:13px}} .tools{display:flex;justify-content:center;gap:10px;margin:12px auto 0}.tools button,.item button,.icons button{padding:6px 13px;font-size:14px}.item,.icons,.stats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.item{justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff16}.stats{margin:16px 0;justify-content:space-between}.stats b{font-size:13px}.avatar,.seat .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;vertical-align:middle;border-radius:50%;background:#443620;color:#ffda88}#preview .avatar{width:80px;height:80px;font-size:38px}dialog{padding:22px}dialog h2{overflow-wrap:anywhere}.seat{word-break:break-word}#problem{margin-bottom:0}#bulletin{max-width:750px;width:92%;margin:14px auto;padding:10px 16px;color:#efd496;background:#edbf6711;border-left:2px solid #e5bc72;white-space:pre-wrap;overflow-wrap:anywhere}#brand,h1{overflow-wrap:anywhere}textarea,select{display:block;width:100%;padding:12px;background:#101113;color:white;border-radius:10px;border:1px solid #454545;font:inherit}dialog .item input[type=checkbox]{width:20px;height:20px}.adminNav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.adminNav button{padding:11px 4px;font-size:14px}.item{overflow-wrap:anywhere}dialog{scrollbar-width:thin}label input{margin-top:4px}</style>
+<header><strong id=brand><b>♠</b> 五张牌</strong><nav><button onclick="audioMenu()">♫ 声音</button><button id=account onclick="accountPage()">登录</button><button onclick="rules()">玩法</button><button onclick="historyView()">战绩</button><button id=home hidden onclick="location.href=location.pathname">大厅</button></nav></header><aside id=bulletin hidden></aside><div class=tools><button id=friends onclick="friends()">好友</button><button onclick="ranking()">积分榜</button><button id=quick hidden onclick="quick()">快捷聊天</button></div>
 <main id=app></main><footer><span id=net>好友牌室 · 3–4 人</span><span>仅供娱乐 · 积分无现金价值</span></footer>
 <div id=toast></div><dialog id=dlg><button style="float:right" class=link onclick="dlg.close()">关闭 ×</button><div id=body></div></dialog>
 <script>
@@ -13,7 +13,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')
 let token=L['key'+id]||key()
 function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
-function modal(s){$('body').innerHTML=s;$('dlg').showModal()}
+function modal(s){$('body').innerHTML=s;$('dlg').showModal();$('dlg').scrollTop=0}
 function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。</p><b>普通局</b><p>按出完顺序记分，三人 +5 / −2 / −3，四人 +6 / −1 / −2 / −3。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢 5 分，明牌双倍为 10 分。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 20 分（三人房）或 30 分（四人房）。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
 const sign=v=>v>0?'+'+v:v
 function historyView(){let h=g||!user&&JSON.parse(L.last||'null');modal('<h2>房间战绩</h2>'+(h?.history.length?'房间 '+esc(h.id)+h.history.map(t=>'<p><b>第 '+t.pack+' 副 · '+t.round+' 局　'+t.type+'</b><br>'+t.delta.map((v,i)=>esc(h.players[i].name)+' '+sign(v)).join('　')+'</p>').join(''):'暂无结算记录'))}
@@ -26,9 +26,10 @@ ${[-32,-16,16,32,0].sort((a,b)=>Math.abs(b)-Math.abs(a)).map((a,i)=>`<g transfor
 function lobby(){
  const name=$('nick')?.value??L.nick??'',code=$('code')?.value??id??''
  const opts=(values,current,field)=>values.map(([v,s])=>`<button class="${current===v?'chosen':''}" onclick="${field}=${v};lobby()">${s}</button>`).join('')
- app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>五张牌</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(profileNick||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">单挑 ±${(n-1)*(mode===2?10:5)} 分　·　反挑每人 ${(n-1)*10} 分</div>`}<button class="primary wide" onclick="enter()">${join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
+ app.innerHTML=`<div class=lobby><section class=hero>${art()}<h1>${esc(site.title)}</h1><div class=kicker>━━　FIVE CARDS　━━</div><p class=muted>藏好底牌，等一个反挑的机会。</p></section><section class=box><div class="row tabs">${opts([[false,'创建房间'],[true,'加入房间']],join,'join')}</div><label>你的昵称</label><input ${user?"readonly":""} id=nick maxlength=10 placeholder="输入昵称" value="${esc(profileNick||name)}">${join?`<label>六位房间号</label><input id=code inputmode=numeric maxlength=6 value="${esc(code)}" placeholder="输入好友的房间号">`:`<label>房间人数</label><div class=row>${opts([[3,'3 人'],[4,'4 人']],n,'n')}</div><label>单挑模式</label><div class=row>${opts(modes.map((s,i)=>[i,s]),mode,'mode')}</div><div class="status muted">单挑 ±${(n-1)*(mode===2?10:5)} 分　·　反挑每人 ${(n-1)*10} 分</div>`}<button class="primary wide" onclick="enter()">${!user&&!site.guest?'登录后继续':join?'加入房间':'创建房间'}　→</button>${!user&&L.room&&!id?`<button class="link wide" onclick="location.search='?room='+localStorage.room">返回上次房间 · ${esc(L.room)}</button>`:''}</section></div>`
 }
 function enter(){
+ if(!user&&!site.guest)return accountPage()
  if(!user)L.nick=$('nick').value.trim()
  if(!user&&!L.nick)return msg('请填写昵称')
  id=join?$('code').value.trim():null
@@ -117,13 +118,13 @@ async function authenticate(a){
 }
 async function accountPage(reg=false){
  if(!user){
- modal(`<h2>${reg?'创建账号':'登录五张牌'}</h2><small>游客牌局保留在原设备。登录后新开的牌局可跨设备返回。</small>
+ modal(`<h2>${reg?'创建账号':'登录'+esc(site.title)}</h2><small>${site.registration?"":"暂不开放注册。"}游客牌局保留在原设备。登录后新开的牌局可跨设备返回。</small>
  <form onsubmit="event.preventDefault();authenticate('${reg?'register':'login'}')">
  <label>${reg?'邮箱':'邮箱或旧账号'}</label><input required id=uname autocomplete=username maxlength=128 placeholder="请输入登录账号">
  ${reg?`<label>昵称</label><input required id=alias maxlength=10><label>邮箱验证码</label><div class=row><input required id=verify inputmode=numeric maxlength=6><button type=button id=mailbtn onclick="requestCode()">发验证码</button></div>`:''}
  <label>密码</label><input required minlength=8 maxlength=128 id=pass type=password autocomplete="${reg?'new':'current'}-password" placeholder="至少 8 位，请妥善保存">
  <div class=offline id=err></div><button class="primary wide">${reg?'注册并登录':'登录'}</button></form>
- <button class="link wide" onclick="accountPage(${!reg})">${reg?'已有账号，去登录':'新玩家？注册账号'}</button>`)
+ <button class="link wide" ${site.registration?"":"hidden"} onclick="accountPage(${!reg})">${reg?'已有账号，去登录':'新玩家？注册账号'}</button>`)
  return
  }
  try{
@@ -131,7 +132,7 @@ async function accountPage(reg=false){
  if(profile.username!==user)return location.reload()
  rooms=profile.rooms
  const total=k=>rooms.reduce((v,r)=>v+r[k],0)
- modal(`${summary(await auth('details'))}<h3>我的房间</h3>
+ modal(`${summary(await auth('details'))}<button class=link onclick="passwordPanel()">修改密码</button><h3>我的房间</h3>
  ${rooms.map(r=>`<p class=row><span>${r.room}</span><small>${r.rounds} 局 · ${sign(r.score)} 分</small><button onclick="location.search='?room=${r.room}'">${r.ended?'战绩':'回房'}</button></p>`).join('')||'<small>加入房间后，战绩将保存在这里。</small>'}
  <div id=err></div><button class="wide" onclick="authenticate('logout')">退出登录</button>`)
  }catch(e){msg(e.message)}
@@ -171,7 +172,7 @@ async function requestCode(){
  catch(e){$('err').textContent=e.message;el.disabled=false}
 }
 function setIcon(v){icon=v;$('preview').innerHTML=pic(v)}
-async function upload(file){
+async function upload(file,logo=false){
  if(!file)return
  try{
  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>5e6)throw Error('请选择 5MB 以内的 PNG、JPEG 或 WebP 图片')
@@ -180,7 +181,7 @@ async function upload(file){
  image.close()
  for(let quality of [.84,.65,.45,.25]){
  let v=c.toDataURL('image/jpeg',quality)
- if(v.length<5990)return setIcon(v)
+ if(v.length<(logo?5300:5990))return logo?setLogo(v):setIcon(v)
  }
  throw Error('图片过大')
  }catch(e){warn(e)}
@@ -229,13 +230,109 @@ async function ranking(period='all'){
  <p class=muted>北京时间 · 周一开榜 · 前 50 名</p>${rows.map((x,i)=>'<div class=item><b>'+(i+1)+'</b>'+pic(x.icon)+'<span style="flex:1">'+esc(x.nick)+'</span><small>'+x.rounds+' 局</small><b>'+sign(x.score)+'</b></div>').join('')||'暂无积分记录'}`)
  }catch(e){warn(e)}
 }
+let site={},logoDraft=''
+function brand(config){
+ site=config
+ document.title=site.title+' · 好友牌室'
+ $('brand').innerHTML=(site.logo?pic(site.logo):'<b>♠</b>')+' '+esc(site.title)
+ $('bulletin').textContent=site.notice
+ $('bulletin').hidden=!site.notice
+}
+const backAdmin='<button class=link onclick="adminPage()">‹ 管理后台</button>'
+const proof='<label>当前登录密码<input id=proof type=password autocomplete=current-password placeholder="验证本人身份"></label>'
+function setLogo(v){logoDraft=v;$('mark').innerHTML=pic(v)}
+async function sitePanel(){
+ try{
+ const {site:x}=await auth('config')
+ logoDraft=x.logo
+ popup(`${backAdmin}<h2>站点与访问</h2>
+ <label>网站名称<input id=titleText maxlength=24 value="${esc(x.title)}"></label>
+ <div class=item><span id=mark>${pic(x.logo)}</span><button onclick="setLogo('')">恢复默认标志</button></div>
+ <input aria-label="上传标志" type=file accept="image/jpeg,image/png,image/webp" onchange="upload(this.files[0],true)">
+ <label>系统公告 · 留空撤下<textarea id=notice rows=3 maxlength=300>${esc(x.notice)}</textarea></label>
+ <label class=item>开放新用户注册<input type=checkbox id=allowReg ${x.registration?'checked':''}></label>
+ <label class=item>允许游客开房与加入<input type=checkbox id=allowGuest ${x.guest?'checked':''}></label>
+ <small>已入座的游客仍可回到原房间。其他玩家刷新页面后看到新公告。</small>
+ <button class="primary wide" onclick="saveSite()">保存并发布</button>`)
+ }catch(e){warn(e)}
+}
+async function saveSite(){
+ try{
+ const value=await auth('saveSite',{title:$('titleText').value,notice:$('notice').value,guest:$('allowGuest').checked,registration:$('allowReg').checked,logo:logoDraft})
+ brand(value);if(!g)lobby();$('dlg').close();msg('站点设置已发布')
+ }catch(e){warn(e)}
+}
+async function mailPanel(){
+ try{
+ const {smtp:x}=await auth('config')
+ popup(`${backAdmin}<h2>邮件服务</h2>
+ <label>SMTP 域名<input id=mhost value="${esc(x.host)}" placeholder="smtp.example.com"></label>
+ <label>加密连接<select id=mport><option value=465>465 · TLS</option><option value=587 ${x.port===587?'selected':''}>587 · STARTTLS</option></select></label>
+ <label>发信账号<input id=muser value="${esc(x.user)}"></label>
+ <label>SMTP 授权码<input type=password autocomplete=new-password id=mpass placeholder="${x.saved?'已设置，留空保留':'请输入授权码'}"></label>
+ <label>发件地址<input id=mfrom type=email value="${esc(x.from)}"></label>
+ ${proof}<button class="primary wide" onclick="mailAction(false,this)">保存邮件配置</button>
+ <label>测试收件地址<input id=mto type=email></label>
+ <button class=wide onclick="mailAction(true,this)">用已保存的配置发送测试邮件</button>`)
+ }catch(e){warn(e)}
+}
+async function mailAction(test,el){
+ el.disabled=true
+ try{
+ const current=$('proof').value
+ await auth(test?'testMail':'saveMail',test?{current,to:$('mto').value.trim()}:{current,host:$('mhost').value.trim(),port:+$('mport').value,user:$('muser').value.trim(),pass:$('mpass').value,from:$('mfrom').value.trim()})
+ if(el.isConnected){
+ $('mpass').value='';$('mpass').placeholder='已设置，留空保留';$('proof').value=''
+ $('problem').textContent=test?'邮件已提交，请检查收件箱':'保存成功，已生效'
+ }
+ }catch(e){warn(e)}finally{el.disabled=false}
+}
+function passwordPanel(target){
+ popup(`${target?backAdmin:''}<h2>${target?'重置玩家 #'+target+' 的密码':'修改我的密码'}</h2>
+ <small>保存后，目标账号在所有设备上都需要重新登录。</small>${proof}
+ <label>新密码<input id=pnew type=password autocomplete=new-password placeholder="至少 12 位"></label>
+ <label>再次输入<input id=pconfirm type=password autocomplete=new-password></label>
+ <button class="primary wide" onclick="passwordSave(${target||0})">确认修改</button>`)
+}
+async function passwordSave(target){
+ try{
+ const next=$('pnew').value
+ if(next!==$('pconfirm').value)throw Error('两次输入的密码不一致')
+ await auth(target?'resetPassword':'changePassword',{current:$('proof').value,next,target})
+ if(!target)location.reload()
+ else{$('dlg').close();msg('密码已重置，请提醒玩家登录后自行改密')}
+ }catch(e){warn(e)}
+}
+async function roomPanel(room){
+ try{
+ const r=await auth('roomInfo',{room:String(room)})
+ popup(`${backAdmin}<h2>房间 ${room}</h2><p>${modes[r.mode]} · ${r.n} 人 · 第 ${r.pack} 副 / 第 ${r.round||0} 局</p>
+ ${r.players.map((p,i)=>'<div class=item>'+esc(p.name)+(i?'':' · 房主')+'<b>'+sign(p.score)+'</b></div>').join('')}
+ <button class=wide onclick="moderate(${room})">解散房间</button>`)
+ }catch(e){warn(e)}
+}
+function backupPanel(){
+ popup(`${backAdmin}<h2>数据库备份</h2><p>下载经过完整性检查的 SQLite 快照。包含账号、密码哈希、历史战绩、未结束牌局的私有数据和站点设置。</p><small>不含登录会话和 SMTP 配置。文件未加密，请妥善保管。</small>${proof}<button class="primary wide" onclick="downloadDB(this)">生成并下载备份</button>`)
+}
+async function downloadDB(el){
+ el.disabled=true
+ try{
+ const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'backup',current:$('proof').value})})
+ if(!r.headers.get('content-type')?.includes('sqlite'))throw Error((await r.json()).error||'备份失败')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(await r.blob());a.download='five-'+Date.now()+'.sqlite';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ $('dlg').close();msg('备份已生成，请检查浏览器下载记录')
+ }catch(e){warn(e)}finally{el.disabled=false}
+}
+
 async function adminPage(query=''){
  try{
  const {users,count,online,rooms,log}=await auth('admin',{query})
- popup(`<h2>管理后台</h2><p>注册 ${count} 人　·　在线 ${online} 人</p>
+ popup(`<h2>管理后台</h2><p>注册 ${count} 人　·　在线 ${online} 人</p><div class=adminNav><button onclick="sitePanel()">站点设置</button><button onclick="mailPanel()">邮件服务</button><button onclick="backupPanel()">数据备份</button></div><h3>玩家和房间</h3>
  <div class=row><input placeholder="昵称、ID 或房间号" id=searchTerm value="${esc(query)}"><button style="flex:none" onclick="adminPage($('searchTerm').value)">搜索</button></div>
- <h3>玩家</h3>${users.map(x=>'<div class=item>#'+x.id+' '+esc(x.nick)+(x.id===myId?' · 管理员':buttons('moderate('+x.id+','+!x.blocked+')',x.blocked?'恢复':'停用'))+'</div>').join('')}
- <h3>开放房间</h3>${rooms.map(r=>'<div class=item>'+esc(r.id)+' · '+r.seats+' 人 · '+({play:'对局',wait:'等待',result:'结算'})[r.stage]+buttons('moderate('+r.id+')','解散')+'</div>').join('')}
+ <h3>玩家</h3>${users.map(x=>'<div class=item>#'+x.id+' '+esc(x.nick)+(x.id===myId?' · 管理员':buttons('passwordPanel('+x.id+')','重置密码')+buttons('moderate('+x.id+','+!x.blocked+')',x.blocked?'恢复':'停用'))+'</div>').join('')}
+ <h3>开放房间</h3>${rooms.map(r=>'<div class=item>'+esc(r.id)+' · '+r.seats+' 人 · '+({play:'对局',wait:'等待',result:'结算'})[r.stage]+buttons('roomPanel('+r.id+')','详情')+buttons('moderate('+r.id+')','解散')+'</div>').join('')}
  <h3>最近操作</h3>${log.map(x=>'<p>'+new Date(x.ts).toLocaleString()+' · #'+x.admin+' '+esc(x.op)+' '+esc(x.target)+'</p>').join('')}`)
  }catch(e){warn(e)}
 }
@@ -270,6 +367,7 @@ setInterval(notices,12000)
 setInterval(()=>chat(),1500)
 
 async function start(){
+ brand(await auth('site'))
  const profile=await auth('profile')
  user=profile.username||'';rooms=profile.rooms||[]
  profileNick=profile.nick||'';myId=profile.uid;notices()
