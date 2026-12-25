@@ -34,6 +34,7 @@ module.exports=require('http').createServer(async(req,res)=>{
    return
   }
   if(a==='profile'&&reply?.uid)reply.speaker=speaker('uid:'+reply.uid)
+  if(['closeRoom','block','logout','resetPassword','changePassword'].includes(a))talk.updateAll?.()
   if(reply)return res.end(JSON.stringify(reply))
   let {id,key,n,mode,tier=0}=b,name=String(b.name||'').trim().slice(0,10)
   if(a==='setSpeaker'&&u){
@@ -52,6 +53,7 @@ module.exports=require('http').createServer(async(req,res)=>{
   }else{check(typeof id==='string'&&(g=get(id)),'房间不存在')}
   const previous=g.history.length
   let i=g.p.findIndex(x=>x.key===key)
+  if(a==='voiceTicket')return res.end(JSON.stringify(talk.ticket(id,i,g,u,req)))
   if(a==='chat'||a==='messages'){
    check(i>=0&&g.stage!=='end')
    let line=chats.get(id)
@@ -100,7 +102,9 @@ module.exports=require('http').createServer(async(req,res)=>{
    db.exec('COMMIT')
    }catch(e){db.exec('ROLLBACK');throw e}
   }
+  if(a!=='sync')talk.update(id,g)
   const icons=g.p.map(x=>x.key.startsWith('uid:')?social.person(+x.key.slice(4))?.icon:null)
   res.end(JSON.stringify(a==='sync'&&b.rev===g.rev?{}:{id,icons,calls:(g.calls||[]).filter(x=>x.audience[i]).map(({k,rev,voice})=>({k,rev,voice})),...view(g,i)}))
  }catch(e){res.end(JSON.stringify({error:e.message}))}
 }).listen(process.env.PORT||31542,'127.0.0.1')
+const talk=require('./talk')(module.exports,db,get)
