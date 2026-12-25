@@ -3,23 +3,24 @@ set -Eeuo pipefail
 cd "$(dirname "$0")"
 app=/home/wwwroot/poker
 db=/var/lib/five-poker/rooms.sqlite
-[[ $EUID == 0 && -f $db && -x $app/node && -f $app/social.js && -f /etc/five-poker.env && -f $app/node_modules/nodemailer/package.json ]] || { echo '需要 root 和已安装的 V2.2';exit 1; }
+[[ $EUID == 0 && -f $db && -x $app/node && -f $app/social.js && -f /etc/five-poker.env && -f $app/node_modules/nodemailer/package.json ]] || { echo '需要 root 和已安装的 V2.3';exit 1; }
 systemctl is-active --quiet five-poker
-files=(server.js accounts.js social.js index.html)
-for f in "${files[@]}" settings.js; do test -s "$f";done
+[[ -f $app/settings.js && ! -e $app/talk.js ]] || { echo '仅从无实时语音的 V2.3 升级';exit 1; }
+files=(server.js game.js index.html male.mp3)
+for f in "${files[@]}"; do test -s "$f";done
 "$app/node" test.js
 "$app/node" verify.js
 "$app/node" verify-settings.js
-backup=$(mktemp -d /root/five-v23-backup.XXXXXXXX)
+backup=$(mktemp -d /root/five-v231-backup.XXXXXXXX)
 echo "备份目录 $backup"
-for f in "${files[@]}" settings.js;do
+for f in "${files[@]}";do
  if [[ -f $app/$f ]];then cp -a "$app/$f" "$backup/";fi
 done
 rollback(){
  trap - ERR
  set +e
  systemctl stop five-poker
- for f in "${files[@]}" settings.js;do
+ for f in "${files[@]}";do
   if [[ -f $backup/$f ]];then cp -a "$backup/$f" "$app/";fi
  done
  systemctl start five-poker
@@ -29,10 +30,10 @@ rollback(){
 systemctl stop five-poker
 trap rollback ERR
 cp -a "$db"* "$backup/"
-install -m644 "${files[@]}" settings.js "$app/"
+install -m644 "${files[@]}" "$app/"
 systemctl start five-poker
 curl --noproxy '*' --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:31542/ -o "$backup/new.html"
 cmp index.html "$backup/new.html"
 curl --noproxy '*' -fsS --resolve poker.derk.top:443:127.0.0.1 https://poker.derk.top/api -H 'Content-Type: application/json' -d '{"action":"site"}' | "$app/node" -e "if(typeof JSON.parse(require('fs').readFileSync(0,'utf8')).registration!=='boolean')process.exit(1)"
 trap - ERR
-echo 'V2.3 安装完成，请刷新浏览器。'
+echo 'V2.3.1 安装完成，请刷新浏览器。'

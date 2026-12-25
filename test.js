@@ -42,3 +42,22 @@ assert(!view(g,1).events)
 g.duel=[];g.p[2].hand=[5,53]
 assert.throws(()=>act(2,'play',[5]),/大王/)
 console.log('bonus and joker passed')
+function table(hands,duel=[],order=[]){
+ return {stage:'play',n:hands.length,turn:0,table:[],owner:-1,passed:[],order,events:[],duel,mode:0,pack:1,round:1,history:[],p:hands.map((hand,i)=>({name:'P'+i,hand,score:0,seen:true}))}
+}
+g=table([[0,8],[1,2],[3,4]])
+act(0,'play',[0]);act(1,'pass');assert.deepEqual(g.p[0].hand,[8]);act(2,'pass')
+assert.deepEqual(g.order,[0]);assert.equal(g.turn,1);assert.deepEqual(g.table,[8])
+g=table([[0,8],[4,5,9],[6,7]])
+act(0,'play',[0]);act(1,'play',[4]);act(2,'pass');act(0,'pass')
+assert.equal(g.turn,1);assert.deepEqual(g.p[0].hand,[8])
+g=table([[0],[3],[5,6]])
+act(0,'play',[0]);act(1,'pass');act(2,'pass')
+assert.equal(g.turn,1);assert.deepEqual(g.p[1].hand,[3])
+g=table([[0,1,53],[2,4],[7,8]],[0])
+act(0,'play',[0,1]);act(1,'pass');act(2,'pass')
+assert.equal(g.stage,'result');assert.deepEqual(g.history[0].delta,[10,-5,-5])
+g=table([[0,1,6],[2,4],[7,8]],[0,2])
+act(0,'play',[0,1]);act(2,'pass')
+assert.deepEqual(g.history[0].delta,[20,0,-20])
+console.log('last-card rules passed')

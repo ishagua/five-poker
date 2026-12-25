@@ -5,11 +5,16 @@ const get=id=>JSON.parse(db.prepare('SELECT data FROM rooms WHERE id=?').get(id)
 db.exec('CREATE TABLE IF NOT EXISTS accounts(uid INTEGER PRIMARY KEY,username TEXT UNIQUE,salt TEXT,pw BLOB)')
 const settings=require('./settings')(db),social=require('./social')(db,settings),account=require('./accounts')(db,social,settings)
 const chats=new Map()
-const sounds=Object.fromEntries(['turn','music','voice'].map(k=>[k,require('fs').readFileSync(__dirname+'/'+k+'.mp3')]))
+db.exec("CREATE TABLE IF NOT EXISTS speakers(player TEXT PRIMARY KEY, voice TEXT NOT NULL)")
+const speaker=player=>db.prepare('SELECT voice FROM speakers WHERE player=?').get(player)?.voice||'female'
+function recordCall(g,i,k,audience){
+ g.calls=[...(g.calls||[]),{rev:g.rev+1,k,audience,voice:speaker(g.p[i].key)}].slice(-8)
+}
+const sounds=Object.fromEntries(['turn','music','voice','male'].map(k=>[k,require('fs').readFileSync(__dirname+'/'+k+'.mp3')]))
 const html=require('fs').readFileSync(__dirname+'/index.html')
 module.exports=require('http').createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Frame-Options','DENY')
- if(req.method==='GET'&&['/api?turn','/api?music','/api?voice'].includes(req.url)){
+ if(req.method==='GET'&&['/api?turn','/api?music','/api?voice','/api?male'].includes(req.url)){
   res.setHeader('Content-Type','audio/mpeg');res.setHeader('Cache-Control','private,max-age=86400')
   return res.end(sounds[req.url.slice(5)])
  }
@@ -28,8 +33,14 @@ module.exports=require('http').createServer(async(req,res)=>{
    require('stream').pipeline(stream,res,()=>fs.rm(reply.dir,{recursive:true,force:true},()=>{}))
    return
   }
+  if(a==='profile'&&reply?.uid)reply.speaker=speaker('uid:'+reply.uid)
   if(reply)return res.end(JSON.stringify(reply))
   let {id,key,n,mode}=b,name=String(b.name||'').trim().slice(0,10)
+  if(a==='setSpeaker'&&u){
+   check(['male','female'].includes(b.voice))
+   db.prepare('INSERT OR REPLACE INTO speakers VALUES(?,?)').run('uid:'+u.uid,b.voice)
+   return res.end('{}')
+  }
   check(typeof key==='string'&&/^[a-f0-9]{48}$/.test(key))
   key=crypto.createHash('sha256').update(key).digest('hex')
   if(u){key='uid:'+u.uid;name=u.nick}
@@ -51,20 +62,30 @@ module.exports=require('http').createServer(async(req,res)=>{
    }
    return res.end(JSON.stringify(g.stage==='play'&&view(g,i).turn==null?{}:{line}))
   }
+  if(a==='setSpeaker'){
+   check(i>=0&&['male','female'].includes(b.voice))
+   db.prepare('INSERT OR REPLACE INTO speakers VALUES(?,?)').run(key,b.voice)
+   return res.end('{}')
+  }
   if(i<0){
    check(u||settings.site().guest,'游客入口已关闭，请登录')
    check(['create','join'].includes(a)&&g.stage==='wait'&&g.p.length<g.n,'无法加入，请检查座位或原浏览器')
    check(name&&!g.p.some(x=>x.name===name),'请使用未重复的昵称')
+   if(!u&&b.voice==='male')db.prepare('INSERT OR REPLACE INTO speakers VALUES(?,?)').run(key,b.voice)
    i=g.p.push({key,name,score:0})-1
   }else if(!['join','sync'].includes(a)){
    check(b.rev===g.rev,'牌局已更新')
    const audience=g.p.map((_,j)=>view(g,j).turn!=null)
-   move(g,i,b)
+   const extra=move(g,i,b)
    if(a==='deal')g.calls=[]
    if(['yes','pass','play'].includes(a)){
     const c=b.cards
     const k=a==='yes'?(g.duel.length===1?56:57):a==='pass'?55:c[0]>=52?(c.length===2?54:c[0]):13*(c.length-1)+Math.floor(c[0]/4)
-    g.calls=[...(g.calls||[]),{rev:g.rev+1,k,audience}].slice(-8)
+    recordCall(g,i,k,audience)
+   }
+   if(extra?.auto){
+    const v=extra.cards[0]
+    recordCall(g,extra.owner,v>=52?v:v>>2,extra.audience)
    }
   }
   if(a!=='sync'){
@@ -80,6 +101,6 @@ module.exports=require('http').createServer(async(req,res)=>{
    }catch(e){db.exec('ROLLBACK');throw e}
   }
   const icons=g.p.map(x=>x.key.startsWith('uid:')?social.person(+x.key.slice(4))?.icon:null)
-  res.end(JSON.stringify(a==='sync'&&b.rev===g.rev?{}:{id,icons,calls:(g.calls||[]).filter(x=>x.audience[i]).map(({k,rev})=>({k,rev})),...view(g,i)}))
+  res.end(JSON.stringify(a==='sync'&&b.rev===g.rev?{}:{id,icons,calls:(g.calls||[]).filter(x=>x.audience[i]).map(({k,rev,voice})=>({k,rev,voice})),...view(g,i)}))
  }catch(e){res.end(JSON.stringify({error:e.message}))}
 }).listen(process.env.PORT||31542,'127.0.0.1')

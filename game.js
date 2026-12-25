@@ -41,7 +41,16 @@ function advance(g,i){
  }
  g.table=[];g.passed=[];g.owner=-1
  if(!g.order.includes(owner)&&!g.spent){
-  g.bonus=!active(g,owner);return g.turn=owner
+  g.bonus=!active(g,owner)
+  g.turn=owner
+  // Only the unchallenged owner may finish automatically, never an inherited lead.
+  if(!g.bonus&&p[owner].hand.length===1){
+   const cards=p[owner].hand.slice()
+   const audience=p.map((_,j)=>active(g,j))
+   move(g,owner,{action:'play',cards})
+   return {auto:true,owner,cards,audience}
+  }
+  return
  }
  for(let k=1;k<=n;k++)if(active(g,(owner+k)%n))return g.turn=(owner+k)%n
 }
@@ -53,7 +62,7 @@ function move(g,i,{action:a,cards:c}){
  if(a==='yes'||a==='no'){
   check(waiting(g,i));x.seen=true
   if(a==='yes'){d.push(i);g.events.unshift(x.name+(d.length===1?' 发起单挑':' 反挑'))}
-  else if(d.length>1)advance(g,i)
+  else if(d.length>1)return advance(g,i)
   return
  }
  check(!waiting(g,i)||!d.length,'请先选择是否反挑')
@@ -75,7 +84,7 @@ function move(g,i,{action:a,cards:c}){
    if(g.order.length===n-1){g.order.push(p.findIndex((_,j)=>active(g,j)));return settle(g,g.order[0])}
   }
  }
- x.seen=true;g.bonus=false;advance(g,i)
+ x.seen=true;g.bonus=false;return advance(g,i)
 }
 function view(g,i){
  const {n,mode,stage,history,pack,round,dice,order=[],duel=[],p,rev}=g

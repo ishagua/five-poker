@@ -14,7 +14,7 @@ const key=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toStrin
 let token=L['key'+id]||key()
 function msg(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',3200)}
 function modal(s){$('body').innerHTML=s;$('dlg').showModal();$('dlg').scrollTop=0}
-function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。</p><b>普通局</b><p>按出完顺序记分，三人 +5 / −2 / −3，四人 +6 / −1 / −2 / −3。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢 5 分，明牌双倍为 10 分。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 20 分（三人房）或 30 分（四人房）。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
+function rules(){modal('<h2>玩法说明</h2><b>摸牌和出牌</b><p>首局掷骰，之后赢家先摸先出。每人轮流摸 5 张，牌堆用尽再洗。最后一局三人各 3 张，四人依次 4、4、3、3 张。</p><p>大王 ＞ 小王 ＞ 2 ＞ A ＞ K … ＞ 3，不比花色。只出单张、对子、三张、四张，可拆，王对最大。接牌须同张数且更大，可过，过后可再接。自由出牌不能过。点一张自动选中同点牌，再点可逐张取消。若出牌后只剩一张且其余人全部过牌，系统自动打出尾牌。</p><b>普通局</b><p>按出完顺序记分，三人 +5 / −2 / −3，四人 +6 / −1 / −2 / −3。首名产生前不能仅留大王。走完后不再看后续牌，尾牌无人接则下家先出。</p><b>单挑与反挑</b><p>仅第一次轮到时可挑战。单挑者对其余人，任一人出完即结算，每名队员输赢 5 分，明牌双倍为 10 分。明牌仅在所有人决定后队友互看。</p><p>反挑后所有挑战者各自为战，每名输家给赢家 20 分（三人房）或 30 分（四人房）。其他人退出，若其牌无人接，保留最后一次自由出牌。</p>')}
 const sign=v=>v>0?'+'+v:v
 function historyView(){let h=g||!user&&JSON.parse(L.last||'null');modal('<h2>房间战绩</h2>'+(h?.history.length?'房间 '+esc(h.id)+h.history.map(t=>'<p><b>第 '+t.pack+' 副 · '+t.round+' 局　'+t.type+'</b><br>'+t.delta.map((v,i)=>esc(h.players[i].name)+' '+sign(v)).join('　')+'</p>').join(''):'暂无结算记录'))}
 function art(){return `<svg class="art" viewBox="0 0 540 292"><defs>
@@ -40,11 +40,11 @@ async function send(action){
  if(busy&&action==='sync')return
  if(action!=='sync')busy=true
  try{
- let data=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,user,key:token,name:L.nick,n,mode,rev:g?.rev,cards:sel}),signal:AbortSignal.timeout(6000)}).then(r=>r.json())
+ let data=await fetch('./api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,user,key:token,voice:speaker,name:L.nick,n,mode,rev:g?.rev,cards:sel}),signal:AbortSignal.timeout(6000)}).then(r=>r.json())
  if(data.error){msg(data.error);return}
  if(data.id&&(!g||data.rev>g.rev)){
  if(g&&((data.turn===data.i&&g.turn!==data.i)||(data.stage==='result'&&g.stage==='play')||(data.turn!=null&&data.duel.length>g.duel.length)))ping()
- if(g)for(const line of data.calls||[])if(line.rev>g.rev)speak(line.k)
+ if(g)for(const line of data.calls||[])if(line.rev>g.rev)speak(line.k,line.voice||'female')
  g=data;id=g.id;if(!user){L['key'+id]=token;L.room=id;}history.replaceState(null,'','?room='+id)
  if(!user)L.last=JSON.stringify({id,players:g.players.map(({name})=>({name})),history:g.history})
  sel=[];render()
@@ -55,7 +55,18 @@ async function send(action){
 }
 function face(v){return v>=52?['小王','大王'][v-52]:'♠♥♣♦'[v%4]+[3,4,5,6,7,8,9,10,'J','Q','K','A',2][v>>2]}
 function card(v,mini=false){let f=face(v);return `<button class="card ${mini?'mini':''} ${v%2?'red':''} ${sel.includes(v)?'sel':''}" ${mini?'tabindex=-1':`onclick="toggle(${v},this)"`}>${v>=52?f:f.slice(1)}<i>${v>=52?'♛':f[0]}</i></button>`}
-function toggle(v,el){if(g.turn!==g.i)return;el.classList.toggle('sel');sel=sel.includes(v)?sel.filter(c=>c!==v):sel.concat(v)}
+function toggle(v,el){
+ if(g.turn!==g.i)return
+ const hand=g.players[g.i].cards
+ if(sel.includes(v))sel=sel.filter(c=>c!==v)
+ else if(v>=52)sel=sel.filter(c=>c>=52).concat(v)
+ else if(sel.some(c=>(c>>2)===(v>>2)))sel=sel.concat(v)
+ else sel=hand.filter(c=>(c>>2)===(v>>2))
+ el.parentElement.querySelectorAll('.card').forEach((button,i)=>{
+  button.classList.toggle('sel',sel.includes(hand[i]))
+  button.setAttribute('aria-pressed',String(sel.includes(hand[i])))
+ })
+}
 function endRoom(){if(confirm('结束房间？未完成的小局不计分。'))send('end')}
 function invite(){navigator.clipboard?.writeText(location.href).then(()=>msg('邀请链接已复制')).catch(()=>prompt('复制邀请链接',location.href))||prompt('复制邀请链接',location.href)}
 function btn(a,s,style=''){return `<button class="${style}" onclick="send('${a}')">${s}</button>`}
@@ -99,7 +110,9 @@ document.addEventListener('click',bg)
 document.addEventListener('visibilitychange',bg)
 function audioMenu(){
  modal(`<h2>声音设置</h2>
- <label class=row>普通话报牌<input style="flex:none;width:22px;height:22px" type=checkbox ${L.voice==='off'?'':'checked'} onchange="L.voice=this.checked?'on':'off';speak(23)"></label><button onclick="speak(23)">试听 · 一对 K</button>
+ <label class=row>普通话报牌<input style="flex:none;width:22px;height:22px" type=checkbox ${L.voice==='off'?'':'checked'} onchange="L.voice=this.checked?'on':'off';speak(23)"></label><label>我的报牌声线 · 同桌可听见</label>
+ <div class=row><button class="${speaker==='female'?'chosen':''}" onclick="selectSpeaker('female')">女声</button><button class="${speaker==='male'?'chosen':''}" onclick="selectSpeaker('male')">男声</button></div>
+ <button class="link" onclick="speak(23,speaker,true)">试听 · 一对 K</button><small id=voiceProblem></small>
  <label class=row>回合、挑战与结算提示<input style="flex:none;width:22px;height:22px" type=checkbox ${L.fx==='off'?'':'checked'} onchange="L.fx=this.checked?'on':'off';ping()"></label>
  <label class=row>背景音乐 · 夜场爵士<input style="flex:none;width:22px;height:22px" type=checkbox ${L.bgm==='on'?'checked':''} onchange="L.bgm=this.checked?'on':'off';bg()"></label>
  <label>音乐音量<input type=range min=0 max=100 value="${Number(L.vol||25)}" oninput="L.vol=this.value;bg()"></label>
@@ -137,30 +150,41 @@ async function accountPage(reg=false){
  <div id=err></div><button class="wide" onclick="authenticate('logout')">退出登录</button>`)
  }catch(e){msg(e.message)}
 }
-let ctx,buffer,nextSound=0
+let ctx,nextSound=0
 const offsets=[[0.0, 0.37], [0.5367, 0.33], [1.0333, 0.29], [1.49, 0.31], [1.9667, 0.38], [2.5133, 0.28], [2.96, 0.33], [3.4566, 0.42], [4.0433, 0.33], [4.54, 0.32], [5.0267, 0.3], [5.4933, 0.33], [5.99, 0.27], [6.4266, 0.98], [7.5733, 0.99], [8.73, 0.88], [9.7766, 0.89], [10.8333, 0.93], [11.93, 0.92], [13.0167, 0.89], [14.0733, 1.05], [15.29, 0.94], [16.3967, 0.94], [17.5033, 0.89], [18.56, 0.9], [19.6267, 0.82], [20.6133, 1.19], [21.97, 1.12], [23.2567, 1.04], [24.4633, 1.05], [25.68, 1.18], [27.0267, 1.09], [28.2833, 1.1101], [29.5601, 1.18], [30.9068, 1.12], [32.1935, 1.1601], [33.5202, 1.1201], [34.8069, 1.1101], [36.0836, 1.0701], [37.3204, 1.18], [38.6671, 1.0401], [39.8738, 0.99], [41.0305, 1.0501], [42.2473, 1.09], [43.504, 1.01], [44.6806, 1.04], [45.8873, 1.13], [47.184, 1.05], [48.4007, 1.04], [49.6074, 1.04], [50.814, 1.0], [51.9807, 0.98], [53.1274, 1.32], [54.6141, 1.22], [56.0007, 1.24], [57.4074, 1.25], [58.8241, 1.28], [60.2707, 1.29]]
-async function prepareVoice(){
- if(L.voice==='off')return
+let speaker='female',soundQueue=Promise.resolve()
+const voices={}
+const maleOffsets=[[0.0, 0.705], [0.8717, 0.875], [1.9134, 0.735], [2.815, 0.765], [3.7467, 0.825], [4.7384, 0.745], [5.65, 0.775], [6.5917, 0.875], [7.6334, 0.725], [8.525, 0.815], [9.5067, 0.825], [10.4984, 0.735], [11.4, 0.755], [12.3217, 0.865], [13.3534, 0.785], [14.3051, 0.825], [15.2968, 0.765], [16.2284, 0.845], [17.2401, 0.805], [18.2118, 0.755], [19.1335, 0.865], [20.1652, 0.885], [21.2168, 0.825], [22.2085, 0.865], [23.2402, 0.825], [24.2318, 0.765], [25.1635, 0.835], [26.1652, 0.825], [27.1568, 0.775], [28.0985, 0.725], [28.9902, 0.835], [29.9918, 0.785], [30.9435, 0.705], [31.8152, 0.895], [32.8768, 0.815], [33.8585, 0.805], [34.8302, 0.855], [35.8518, 0.835], [36.8535, 0.865], [37.8852, 0.895], [38.9468, 0.875], [39.9885, 0.775], [40.9302, 0.775], [41.8718, 0.845], [42.8835, 0.755], [43.8052, 0.755], [44.7268, 0.895], [45.7885, 0.825], [46.7802, 0.875], [47.8218, 0.875], [48.8635, 0.855], [49.8852, 0.765], [50.8168, 0.885], [51.8685, 0.745], [52.7802, 0.685], [53.6318, 0.535], [54.3335, 0.705], [55.2052, 0.735]]
+async function selectSpeaker(value){
  try{
+  if(user||g)await auth('setSpeaker',{user,key:token,id,voice:value})
+  speaker=value
+  if(!user)L.speaker=value
+  audioMenu();speak(23,value,true)
+ }catch(e){$('voiceProblem').textContent=e.message}
+}
+async function prepareVoice(which=speaker){
  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)()
  if(ctx.state!=='running')await ctx.resume()
- if(!buffer)buffer=fetch('/api?voice').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b))
- await buffer
- }catch{buffer=null}
+ if(!voices[which])voices[which]=fetch('/api?'+(which==='male'?'male':'voice')).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).catch(e=>{delete voices[which];throw e})
+ return voices[which]
 }
-document.addEventListener('click',prepareVoice)
-async function speak(k){
- if(L.voice==='off'||document.hidden)return
- await prepareVoice()
- if(!buffer||ctx.state!=='running')return
+document.addEventListener('click',()=>{if(L.voice!=='off')prepareVoice().catch(()=>{})})
+function speak(k,which=speaker,preview=false){
+ if(!preview&&(L.voice==='off'||document.hidden))return
+ soundQueue=soundQueue.then(async()=>{
+ let buf
+ try{buf=await prepareVoice(which)}catch(e){if(which!=='male'||preview)throw e;which='female';buf=await prepareVoice(which)}
+ if(ctx.state!=='running'||(!preview&&L.voice==='off'))return
  const node=ctx.createBufferSource()
- node.buffer=await buffer;node.connect(ctx.destination)
- const [offset,length]=offsets[k]
+ node.buffer=buf;node.connect(ctx.destination)
+ const [offset,length]=(which==='male'?maleOffsets:offsets)[k]
  nextSound=Math.max(ctx.currentTime,nextSound)
  node.start(nextSound,offset,length)
  nextSound+=length+.04
+ }).catch(()=>msg('语音加载失败，请刷新重试'))
+ return soundQueue
 }
-
 let profileNick='',myId=0,icon='♠',lastLine=Date.now(),lastNotice=''
 const pic=s=>s?.startsWith('data:image/jpeg;base64,')?'<img class=avatar src="'+esc(s)+'">':'<span class=avatar>'+esc(s||'♠')+'</span>'
 const buttons=(a,b)=>'<button onclick="'+a+'">'+b+'</button>'
@@ -370,6 +394,7 @@ async function start(){
  brand(await auth('site'))
  const profile=await auth('profile')
  user=profile.username||'';rooms=profile.rooms||[]
+ speaker=profile.speaker||(!user&&L.speaker==='male'?'male':'female')
  profileNick=profile.nick||'';myId=profile.uid;notices()
  $('account').textContent=user?'我的':'登录'
  lobby()
